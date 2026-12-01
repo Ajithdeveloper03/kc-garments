@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-offwhite: #f7f5ef;
+  --bg-surface: #fbfaf7;
+  --ink-primary: #1a1a18;
+  --ink-muted: #6b6860;
+  --accent-gold: #c89b54;
+  --accent-terracotta: #a96f52;
+  --border-subtle: #e5e1d8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-offwhite);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Hide scrollbar for horizontal nav on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pure CSS 3-Slide Smooth Synchronized Crossfade (12s loop: 4s per slide) */
+@keyframes hero-crossfade-3 {
+  0% {
+    opacity: 0;
+    pointer-events: none;
+  }
+  5%, 28% {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  33.33%, 100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.hero-fade-slide-3 {
+  animation: hero-crossfade-3 12s ease-in-out infinite;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Smooth infinite horizontal marquee for hero bottom-left offer products */
+@keyframes hero-offer-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-offer-track {
+  display: flex;
+  width: max-content;
+  animation: hero-offer-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.hero-offer-track:hover {
+  animation-play-state: paused;
+}
