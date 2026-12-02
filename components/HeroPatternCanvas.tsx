@@ -83,7 +83,8 @@ export default function HeroPatternCanvas() {
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
+      const content = (e.target as HTMLElement | null)?.closest('[data-hero-content]');
+      if (!content && x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
         mouseRef.current = { x, y, active: true };
       } else {
         mouseRef.current.active = false;

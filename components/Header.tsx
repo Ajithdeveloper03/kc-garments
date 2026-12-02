@@ -76,14 +76,12 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Deliver To (Reference-inspired location block) */}
+          {/* Shop Location */}
           <div className="hidden shrink-0 items-center gap-1.5 rounded-sm border border-transparent px-2 py-1 text-left transition hover:border-white/30 lg:flex">
             <MapPin className="mt-1 h-4 w-4 text-[#f0c14b]" />
             <div className="leading-tight">
-              <span className="block text-[11px] text-stone-300">Deliver to</span>
-              <span className="block text-xs font-semibold text-white">
-                Tamil Nadu &amp; India
-              </span>
+              <span className="block text-[11px] text-stone-300">Shop</span>
+              <span className="block text-xs font-semibold text-white">Location</span>
             </div>
           </div>
 
@@ -131,13 +129,13 @@ export default function Header() {
             <Link
               href="/account"
               className="flex items-center gap-2 rounded-sm border border-transparent px-2 py-1.5 transition hover:border-white/30"
-              title="Account & Orders"
+              title="Customer Service"
             >
               <User className="h-5 w-5 text-stone-200" />
               <div className="hidden text-left leading-tight xl:block">
                 <span className="block text-[11px] text-stone-300">Hello, Guest</span>
                 <span className="block text-xs font-semibold text-white">
-                  Account &amp; Orders
+                  Customer Service
                 </span>
               </div>
             </Link>
@@ -305,11 +303,18 @@ export default function Header() {
               </p>
               <div className="flex flex-col gap-1">
                 <Link
+                  href="/orders"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-md px-3 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-200/70"
+                >
+                  My Orders
+                </Link>
+                <Link
                   href="/account"
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-md px-3 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-200/70"
                 >
-                  Account &amp; Orders
+                  Customer Service
                 </Link>
                 <Link
                   href="/wishlist"

@@ -24,11 +24,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         style={
           {
-            '--font-sans': '"DM Sans", system-ui, -apple-system, sans-serif',
+            '--font-sans': '"Amazon Ember", Arial, sans-serif',
             '--font-display': '"Playfair Display", Georgia, serif',
           } as React.CSSProperties
         }
-        className="flex min-h-screen flex-col bg-[#f7f5ef] text-[#1a1a18]"
+        className="flex min-h-screen flex-col bg-[#f7f5ef] text-[#0F1111]"
       >
         <StoreProvider>
           <Header />

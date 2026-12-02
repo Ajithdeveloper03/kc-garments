@@ -25,23 +25,19 @@ export default function HeroBanner() {
   const marqueeItems = [...offerProducts, ...offerProducts];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest('[data-hero-content]')) {
+      setCursor((prev) => ({ ...prev, active: false }));
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
-    setCursor({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setCursor((prev) => ({ ...prev, active: false }));
+    setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
   };
 
   return (
     /* Off-white hero banner with orange accent theme, 3 full-background sliding images & cursor animation */
     <section
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
       className="relative overflow-hidden border-b border-[#e5e1d8] bg-[#f7f5ef]"
     >
       {/* Interactive cursor-reactive geometric pattern (□ △ × •) */}
@@ -82,7 +78,7 @@ export default function HeroBanner() {
             />
 
             {/* Left Promotional Content — Shifted Slightly Higher */}
-            <div className="relative z-10 max-w-xl px-4 pt-7 sm:px-6 lg:px-10 lg:pt-9">
+            <div data-hero-content className="relative z-10 max-w-xl px-4 pt-7 sm:px-6 lg:px-10 lg:pt-9">
               {/* Top E-Commerce Highlight Strip */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ea580c] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
@@ -139,12 +135,12 @@ export default function HeroBanner() {
 
         {/* Bottom-Left 50% Width: Stationary Continuous Auto-Scrolling Offer Products Strip */}
         <div className="absolute bottom-5 left-0 z-20 w-full px-4 sm:px-6 lg:w-1/2 lg:px-10">
-          <div className="mb-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ea580c]">
+          <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ea580c]">
             <Tag className="h-3.5 w-3.5" />
             Today&apos;s Hot Offers — Tap to Shop
           </div>
 
-          <div className="relative overflow-hidden rounded-xl border border-[#fed7aa]/80 bg-white/85 py-2.5 shadow-sm backdrop-blur-md">
+          <div className="relative overflow-hidden rounded-xl border border-[#fed7aa]/80 bg-white/85 py-1.5 shadow-sm backdrop-blur-md">
             <div className="hero-offer-track gap-3 px-3">
               {marqueeItems.map((item, index) => {
                 const disc = getDiscountPercent(item.price, item.originalPrice);

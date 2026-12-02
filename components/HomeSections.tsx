@@ -10,10 +10,21 @@ export default function HomeSections() {
   const trendingProducts = products.filter((p) => p.isTrending).slice(0, 8);
   const comboProducts = products.filter((p) => p.category === 'combo');
 
+  const categoryImages = (slug: (typeof categories)[number]['slug'], fallback: string) => {
+    const images = products
+      .filter((product) => product.category === slug)
+      .flatMap((product) => product.images)
+      .filter((image, index, all) => all.indexOf(image) === index)
+      .slice(0, 3);
+
+    while (images.length < 3) images.push(fallback);
+    return images;
+  };
+
   return (
     <>
       {/* Section 2: Shop by Category */}
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <section className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
@@ -33,17 +44,25 @@ export default function HomeSections() {
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {categories.map((cat) => (
+          {categories.map((cat) => {
+            const images = categoryImages(cat.slug, cat.image);
+            return (
             <Link
               key={cat.slug}
               href={`/${cat.slug}`}
-              className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-xl bg-[#e7e1d4]"
+              className="category-card group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-xl bg-[#e7e1d4]"
             >
-              <img
-                src={cat.image}
-                alt={cat.name}
-                className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-              />
+              <div className="category-image-track absolute inset-0">
+                {[...images, images[0]].map((image, index) => (
+                  <img
+                    key={`${cat.slug}-${index}`}
+                    src={image}
+                    alt={index === 0 ? cat.name : ''}
+                    aria-hidden={index !== 0}
+                    className="h-1/4 w-full object-cover object-top"
+                  />
+                ))}
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
               <div className="relative z-10 p-4 text-white">
                 <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-[#f0c14b]">
@@ -57,7 +76,8 @@ export default function HomeSections() {
                 </span>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 
