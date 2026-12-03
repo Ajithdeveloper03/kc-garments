@@ -15,33 +15,34 @@ const fashionVideoList = [
 
 const categoryCardImages: Record<(typeof categories)[number]['slug'], string[]> = {
   mens: [
-    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?auto=format&fit=crop&w=900&q=85',
+    '/kc-garments/KC-Garments-images/shirt1.jpg',
+    '/kc-garments/KC-Garments-images/shirt2.jpg',
+    '/kc-garments/KC-Garments-images/shirt3.jpg',
   ],
   womens: [
-    'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85',
+    '/kc-garments/KC-Garments-images/women1.jpg',
+    '/kc-garments/KC-Garments-images/women2.jpg',
+    '/kc-garments/KC-Garments-images/saree5.jpg',
   ],
   dhoti: [
-    '/kc-garments/hero/slide-2.png',
-    '/kc-garments/hero/Smiling%20Men%20in%20South%20Indian%20Attire.png',
-    'https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=900&q=85',
+    '/kc-garments/KC-Garments-images/vesti1.webp',
+    '/kc-garments/KC-Garments-images/vesti3.jpeg',
+    '/kc-garments/KC-Garments-images/vesti4.jpeg',
   ],
   thundu: [
-    'https://images.unsplash.com/photo-1728034261564-18930dcb2c8e?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1639298107851-058984903954?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1789925941468-7a05cbda9e48?auto=format&fit=crop&w=900&q=85',
+    '/kc-garments/KC-Garments-images/thundu1.jpeg',
+    '/kc-garments/KC-Garments-images/thundu3.jpeg',
+    '/kc-garments/KC-Garments-images/thundu4.jpeg',
   ],
   combo: [
-    'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85',
-    '/kc-garments/hero/Stylish%20Friends%20Walking%20Together.png',
-    '/kc-garments/hero/Stylish%20Trio%20in%20Colorful%20Hoodies.png',
+    '/kc-garments/KC-Garments-images/combo.jpg',
+    '/kc-garments/KC-Garments-images/shirt5.jpg',
+    '/kc-garments/KC-Garments-images/shirt6.jpg',
   ],
   accessories: [
-    'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
+    '/kc-garments/KC-Garments-images/accessories1.jpg',
+    '/kc-garments/KC-Garments-images/accessories2.jpg',
+    '/kc-garments/KC-Garments-images/accessories3.jpg',
   ],
 };
 

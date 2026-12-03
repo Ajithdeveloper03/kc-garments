@@ -123,9 +123,7 @@ export const products: Product[] = [
       { name: 'Olive Mist', hex: '#6F765B' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1596755094514-f87e34085b2c?${Q}`,
-      `https://images.unsplash.com/photo-1596755389378-c31d21fd1273?${Q}`,
-      `https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?${Q}`,
+      '/kc-garments/KC-Garments-images/shirt1.jpg',
     ],
     tag: 'Bestseller',
     isTrending: true,
@@ -152,9 +150,7 @@ export const products: Product[] = [
       { name: 'Sky Blue', hex: '#93C5FD' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?${Q}`,
-      `https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?${Q}`,
-      `https://images.unsplash.com/photo-1596755094514-f87e34085b2c?${Q}`,
+      '/kc-garments/KC-Garments-images/shirt2.jpg',
     ],
     tag: 'New Arrival',
     isTrending: true,
@@ -180,8 +176,7 @@ export const products: Product[] = [
       { name: 'Indigo Check', hex: '#2B3A67' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?${Q}`,
-      `https://images.unsplash.com/photo-1596755389378-c31d21fd1273?${Q}`,
+      '/kc-garments/KC-Garments-images/shirt3.jpg',
     ],
     stock: 16,
   },
@@ -206,8 +201,7 @@ export const products: Product[] = [
       { name: 'Maroon Silk', hex: '#6B2737' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1596755389378-c31d21fd1273?${Q}`,
-      `https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?${Q}`,
+      '/kc-garments/KC-Garments-images/shirt4.jpg',
     ],
     tag: 'Festive Edit',
     stock: 9,
@@ -234,8 +228,7 @@ export const products: Product[] = [
       { name: 'Dusty Rose', hex: '#C89B9B' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?${Q}`,
-      `https://images.unsplash.com/photo-1529139574466-a303027c1d8b?${Q}`,
+      '/kc-garments/KC-Garments-images/women1.jpg',
     ],
     tag: 'Editor Pick',
     isTrending: true,
@@ -261,8 +254,7 @@ export const products: Product[] = [
       { name: 'Jet Black', hex: '#1F1F1F' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1529139574466-a303027c1d8b?${Q}`,
-      `https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?${Q}`,
+      '/kc-garments/KC-Garments-images/women2.jpg',
     ],
     isTrending: true,
     stock: 8,
@@ -286,8 +278,7 @@ export const products: Product[] = [
       { name: 'Mustard Ochre', hex: '#C6923A' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1539008835657-9e8e9680c956?${Q}`,
-      `https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?${Q}`,
+      '/kc-garments/KC-Garments-images/saree5.jpg',
     ],
     tag: 'Festive',
     stock: 10,
@@ -313,8 +304,7 @@ export const products: Product[] = [
       { name: 'Cream / Antique Gold', hex: '#DFC99B' },
     ],
     images: [
-      '/kc-garments/hero/slide-2.png',
-      '/kc-garments/hero/Smiling%20Men%20in%20South%20Indian%20Attire.png',
+      '/kc-garments/KC-Garments-images/vesti1.webp',
     ],
     tag: 'Tradition Edit',
     isTrending: true,
@@ -339,8 +329,7 @@ export const products: Product[] = [
       { name: 'White / Navy Border', hex: '#1E3A5F' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1603481546238-487240415921?${Q}`,
-      `https://images.unsplash.com/photo-1610030469983-98e550d6193c?${Q}`,
+      '/kc-garments/KC-Garments-images/vesti2.jpg',
     ],
     tag: 'Easy Wear',
     stock: 19,
@@ -366,8 +355,7 @@ export const products: Product[] = [
       { name: 'White / Rust', hex: '#A96F52' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1583846783214-7229a91b20ed?${Q}`,
-      `https://images.unsplash.com/photo-1610030469983-98e550d6193c?${Q}`,
+      '/kc-garments/KC-Garments-images/thundu1.jpeg',
     ],
     isTrending: true,
     stock: 35,
@@ -391,8 +379,7 @@ export const products: Product[] = [
       { name: 'White / Emerald', hex: '#2D6A4F' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1610030469983-98e550d6193c?${Q}`,
-      `https://images.unsplash.com/photo-1583846783214-7229a91b20ed?${Q}`,
+      '/kc-garments/KC-Garments-images/thundu2.jpeg',
     ],
     tag: 'Wedding Special',
     stock: 18,
@@ -418,8 +405,8 @@ export const products: Product[] = [
       { name: 'Sand & Olive', hex: '#C9B8A0' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?${Q}`,
-      `https://images.unsplash.com/photo-1596755094514-f87e34085b2c?${Q}`,
+      '/kc-garments/KC-Garments-images/combo%201.jpeg',
+      '/kc-garments/KC-Garments-images/shirt6.jpg',
     ],
     tag: 'Save 31%',
     isTrending: true,
@@ -444,8 +431,7 @@ export const products: Product[] = [
       { name: 'Ivory & Maroon Set', hex: '#7C2D36' },
     ],
     images: [
-      '/kc-garments/hero/img--4.png',
-      '/kc-garments/hero/slide-1.png',
+      '/kc-garments/KC-Garments-images/combo.jpg',
     ],
     tag: 'Best Value',
     isTrending: true,
@@ -472,8 +458,7 @@ export const products: Product[] = [
       { name: 'Espresso Black', hex: '#222222' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1624222247344-550fb60583dc?${Q}`,
-      `https://images.unsplash.com/photo-1627123424574-724758594e93?${Q}`,
+      '/kc-garments/KC-Garments-images/accessories1.jpg',
     ],
     stock: 22,
   },
@@ -496,8 +481,7 @@ export const products: Product[] = [
       { name: 'Obsidian', hex: '#1C1C1C' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1627123424574-724758594e93?${Q}`,
-      `https://images.unsplash.com/photo-1624222247344-550fb60583dc?${Q}`,
+      '/kc-garments/KC-Garments-images/accessories3.jpg',
     ],
     stock: 28,
   },

@@ -108,7 +108,7 @@ export default function Header() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Kumaran Shirts, Veshti, Kurtas, Combos..."
-              className="h-10 flex-1 bg-white px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
+              className="h-10 min-w-0 flex-1 bg-white px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
             />
 
             <button
@@ -186,7 +186,7 @@ export default function Header() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Kumaran Shirts, Dhoti, Combos..."
-              className="h-9 flex-1 bg-white px-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
+              className="h-9 min-w-0 flex-1 bg-white px-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
             />
             <button
               type="submit"

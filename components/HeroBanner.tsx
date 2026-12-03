@@ -51,7 +51,7 @@ export default function HeroBanner() {
             />
 
             {/* Left Promotional Content — Shifted Slightly Higher */}
-            <div data-hero-content className="relative z-10 max-w-xl px-4 pt-10 sm:px-6 lg:px-10 lg:pt-12">
+            <div data-hero-content className="relative z-10 max-w-xl rounded-xl bg-[#f7f5ef]/90 px-4 py-3 pt-10 sm:rounded-none sm:bg-transparent sm:px-6 sm:py-0 sm:pt-10 sm:shadow-none sm:backdrop-blur-none lg:px-10 lg:pt-12">
               {/* Top E-Commerce Highlight Strip */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ea580c] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">

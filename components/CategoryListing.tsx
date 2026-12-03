@@ -97,7 +97,11 @@ export default function CategoryListing({
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
       {/* Toolbar: Filter toggle, Search, Sort */}
       <div className="mb-6 grid grid-cols-1 items-center gap-3 rounded-xl border border-[#e5e1d8] bg-[#fbfaf7] p-3.5 sm:grid-cols-[1fr_auto_1fr]">
-        <div className="flex items-center gap-3 sm:justify-self-start">
+        <h1 className="order-1 w-full text-center font-display text-2xl font-semibold tracking-tight text-[#1a1a18] sm:order-2 sm:justify-self-center sm:text-3xl">
+          {title}
+        </h1>
+
+        <div className="order-2 flex min-w-0 items-center gap-3 sm:order-1 sm:justify-self-start">
           <button
             type="button"
             onClick={() => setShowFiltersMobile((v) => !v)}
@@ -107,23 +111,19 @@ export default function CategoryListing({
             Filters
           </button>
 
-          <div className="relative flex items-center">
+          <div className="relative flex min-w-0 flex-1 items-center">
             <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#8a857b]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={`Search in ${title}...`}
-              className="w-56 rounded-md border border-[#dcd7cc] bg-white py-2 pl-9 pr-3 text-xs text-[#1a1a18] placeholder:text-[#9a958b] focus:border-[#1a1a18] focus:outline-none sm:w-72"
+              className="w-full min-w-0 rounded-md border border-[#dcd7cc] bg-white py-2 pl-9 pr-2 text-xs text-[#1a1a18] placeholder:text-[#9a958b] focus:border-[#1a1a18] focus:outline-none sm:w-72 sm:flex-none sm:pr-3"
             />
           </div>
         </div>
 
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#1a1a18] sm:justify-self-center sm:text-3xl">
-          {title}
-        </h1>
-
-        <div className="flex items-center gap-2.5 text-xs sm:justify-self-end">
+        <div className="order-3 flex items-center gap-2.5 text-xs sm:justify-self-end">
           <label htmlFor="sort-select" className="font-semibold text-[#6b6860]">
             Sort by:
           </label>
