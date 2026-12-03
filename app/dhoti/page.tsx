@@ -6,9 +6,7 @@ export default function DhotiPage() {
   const items = getProductsByCategory('dhoti');
   return (
     <CategoryListing
-      eyebrow={cat.eyebrow}
       title={cat.name}
-      description={cat.description}
       items={items}
     />
   );

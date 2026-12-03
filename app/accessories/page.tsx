@@ -6,9 +6,7 @@ export default function AccessoriesPage() {
   const items = getProductsByCategory('accessories');
   return (
     <CategoryListing
-      eyebrow={cat.eyebrow}
       title={cat.name}
-      description={cat.description}
       items={items}
     />
   );

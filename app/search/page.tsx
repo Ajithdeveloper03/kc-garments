@@ -18,18 +18,12 @@ function SearchContent() {
 
   return (
     <CategoryListing
-      eyebrow="Kumaran Shirts Catalog"
       title={
         q
           ? `Search results for "${q}"`
           : catInfo
           ? catInfo.name
           : 'All Collections'
-      }
-      description={
-        catInfo
-          ? catInfo.description
-          : 'Browse the complete KC Garments & Kumaran Shirts collection — shirts, women’s wear, veshtis, handloom thundus, combos, and accessories.'
       }
       items={filteredByCategory}
       initialSearch={q}

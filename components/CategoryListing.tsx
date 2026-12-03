@@ -6,19 +6,16 @@ import { Product, formatINR, getDiscountPercent } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 
 interface CategoryListingProps {
-  eyebrow: string;
   title: string;
-  description: string;
   items: Product[];
   initialSearch?: string;
 }
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'discount' | 'rating';
+type BrandFilter = 'ALL' | 'Kumaran Shirts' | 'Satvik Shirts';
 
 export default function CategoryListing({
-  eyebrow,
   title,
-  description,
   items,
   initialSearch = '',
 }: CategoryListingProps) {
@@ -26,6 +23,7 @@ export default function CategoryListing({
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [selectedSize, setSelectedSize] = useState<string>('ALL');
   const [selectedColor, setSelectedColor] = useState<string>('ALL');
+  const [selectedBrand, setSelectedBrand] = useState<BrandFilter>('ALL');
   const [maxPrice, setMaxPrice] = useState<number>(5000);
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
 
@@ -55,6 +53,7 @@ export default function CategoryListing({
       ) {
         return false;
       }
+      if (selectedBrand !== 'ALL' && p.brand !== selectedBrand) return false;
       if (p.price > maxPrice) return false;
       return true;
     });
@@ -75,12 +74,13 @@ export default function CategoryListing({
       default:
         return list;
     }
-  }, [items, search, selectedSize, selectedColor, maxPrice, sortBy]);
+  }, [items, search, selectedSize, selectedColor, selectedBrand, maxPrice, sortBy]);
 
   const resetFilters = () => {
     setSearch('');
     setSelectedSize('ALL');
     setSelectedColor('ALL');
+    setSelectedBrand('ALL');
     setMaxPrice(5000);
     setSortBy('featured');
   };
@@ -89,33 +89,15 @@ export default function CategoryListing({
     search !== '' ||
     selectedSize !== 'ALL' ||
     selectedColor !== 'ALL' ||
+    selectedBrand !== 'ALL' ||
     maxPrice < 5000;
+  const showBrandFilter = items.some((product) => product.category === 'mens');
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
-      {/* Header Banner */}
-      <div className="mb-8 border-b border-[#e5e1d8] pb-8">
-        <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
-          {eyebrow}
-        </span>
-        <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-[#1a1a18] sm:text-5xl">
-              {title}
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6b6860]">
-              {description}
-            </p>
-          </div>
-          <p className="shrink-0 text-xs font-semibold uppercase tracking-widest text-[#7a766d]">
-            {filteredProducts.length} {filteredProducts.length === 1 ? 'Product' : 'Products'}
-          </p>
-        </div>
-      </div>
-
+    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
       {/* Toolbar: Filter toggle, Search, Sort */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#e5e1d8] bg-[#fbfaf7] p-3.5">
-        <div className="flex items-center gap-3">
+      <div className="mb-6 grid grid-cols-1 items-center gap-3 rounded-xl border border-[#e5e1d8] bg-[#fbfaf7] p-3.5 sm:grid-cols-[1fr_auto_1fr]">
+        <div className="flex items-center gap-3 sm:justify-self-start">
           <button
             type="button"
             onClick={() => setShowFiltersMobile((v) => !v)}
@@ -137,7 +119,11 @@ export default function CategoryListing({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 text-xs">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#1a1a18] sm:justify-self-center sm:text-3xl">
+          {title}
+        </h1>
+
+        <div className="flex items-center gap-2.5 text-xs sm:justify-self-end">
           <label htmlFor="sort-select" className="font-semibold text-[#6b6860]">
             Sort by:
           </label>
@@ -202,6 +188,32 @@ export default function CategoryListing({
                 <span>₹5,000</span>
               </div>
             </div>
+
+            {showBrandFilter && (
+              <div className="border-t border-[#ece7dc] pt-5">
+                <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#4f4c45]">
+                  Brand
+                </p>
+                <div className="flex flex-col gap-2">
+                  {(['Kumaran Shirts', 'Satvik Shirts'] as const).map((brand) => (
+                    <button
+                      key={brand}
+                      type="button"
+                      aria-pressed={selectedBrand === brand}
+                      onClick={() => setSelectedBrand((current) => current === brand ? 'ALL' : brand)}
+                      className={`flex items-center gap-2 text-left text-xs transition ${
+                        selectedBrand === brand ? 'font-bold text-[#1a1a18]' : 'text-[#4f4c45] hover:text-[#a96f52]'
+                      }`}
+                    >
+                      <span className={`flex h-4 w-4 items-center justify-center rounded-full border ${selectedBrand === brand ? 'border-[#1a1a18]' : 'border-[#b9b3a8]'}`}>
+                        {selectedBrand === brand && <span className="h-2 w-2 rounded-full bg-[#1a1a18]" />}
+                      </span>
+                      {brand}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Size Filter */}
             {allSizes.length > 0 && (

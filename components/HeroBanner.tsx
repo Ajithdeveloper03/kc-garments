@@ -1,6 +1,5 @@
 'use client';
 
-import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -18,46 +17,20 @@ import {
 import HeroPatternCanvas from '@/components/HeroPatternCanvas';
 
 export default function HeroBanner() {
-  const [cursor, setCursor] = useState({ x: -300, y: -300, active: false });
-
   // Curated offer products for the bottom-left scrolling ticker (duplicated for seamless loop)
   const offerProducts = products.slice(0, 6);
   const marqueeItems = [...offerProducts, ...offerProducts];
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if ((e.target as HTMLElement).closest('[data-hero-content]')) {
-      setCursor((prev) => ({ ...prev, active: false }));
-      return;
-    }
-    const rect = e.currentTarget.getBoundingClientRect();
-    setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
-  };
-
   return (
     /* Off-white hero banner with orange accent theme, 3 full-background sliding images & cursor animation */
     <section
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
       className="relative overflow-hidden border-b border-[#e5e1d8] bg-[#f7f5ef]"
     >
       {/* Interactive cursor-reactive geometric pattern (□ △ × •) */}
       <HeroPatternCanvas />
 
-      {/* Smooth cursor-following warm orange ambient spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute z-20 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-300"
-        style={{
-          left: cursor.x,
-          top: cursor.y,
-          opacity: cursor.active ? 1 : 0,
-          background:
-            'radial-gradient(circle, rgba(249,115,22,0.20) 0%, rgba(234,88,12,0.08) 45%, transparent 70%)',
-        }}
-      />
-
       {/* 3-Slide Full-Background Crossfade Container */}
-      <div className="relative z-10 mx-auto h-[640px] max-w-[1440px] sm:h-[650px] lg:h-[660px]">
+      <div className="relative z-10 mx-auto h-[560px] max-w-[1440px] sm:h-[570px] lg:h-[580px]">
         {heroSlides.map((slide, idx) => (
           <div
             key={slide.id}
@@ -66,9 +39,9 @@ export default function HeroBanner() {
           >
             {/* Full-size Background Image (no overlay over the image) */}
             <img
-              src={slide.image}
+              src={`/kc-garments${slide.image}`}
               alt={slide.heading}
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-top"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_top] sm:object-right-top"
             />
 
             {/* Bottom-only soft fade so the bottom edge of the models blends seamlessly */}
@@ -78,7 +51,7 @@ export default function HeroBanner() {
             />
 
             {/* Left Promotional Content — Shifted Slightly Higher */}
-            <div data-hero-content className="relative z-10 max-w-xl px-4 pt-7 sm:px-6 lg:px-10 lg:pt-9">
+            <div data-hero-content className="relative z-10 max-w-xl px-4 pt-10 sm:px-6 lg:px-10 lg:pt-12">
               {/* Top E-Commerce Highlight Strip */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ea580c] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">

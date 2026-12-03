@@ -1,31 +1,61 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Star, Quote } from 'lucide-react';
-import { categories, products, testimonials } from '@/lib/products';
+import { ArrowRight, Play, Sparkles, X } from 'lucide-react';
+import { categories, products } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 
+const fashionVideoList = [
+  { id: 'nVrUEq9IiD8', title: 'Sudathi Saree Customer Review' },
+  { id: '6FWxctKevJQ', title: 'Ready to Wear Saree Review' },
+  { id: 'Hzbt8Wgat10', title: 'Designer Kurta Customer Review' },
+  { id: '8mAzjj13zK4', title: 'Clothing Customer Review' },
+];
+
+const categoryCardImages: Record<(typeof categories)[number]['slug'], string[]> = {
+  mens: [
+    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?auto=format&fit=crop&w=900&q=85',
+  ],
+  womens: [
+    'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85',
+  ],
+  dhoti: [
+    '/kc-garments/hero/slide-2.png',
+    '/kc-garments/hero/Smiling%20Men%20in%20South%20Indian%20Attire.png',
+    'https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=900&q=85',
+  ],
+  thundu: [
+    'https://images.unsplash.com/photo-1728034261564-18930dcb2c8e?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1639298107851-058984903954?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1789925941468-7a05cbda9e48?auto=format&fit=crop&w=900&q=85',
+  ],
+  combo: [
+    'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85',
+    '/kc-garments/hero/Stylish%20Friends%20Walking%20Together.png',
+    '/kc-garments/hero/Stylish%20Trio%20in%20Colorful%20Hoodies.png',
+  ],
+  accessories: [
+    'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
+  ],
+};
+
 export default function HomeSections() {
+  const [selectedVideo, setSelectedVideo] = useState<(typeof fashionVideoList)[number] | null>(null);
   const trendingProducts = products.filter((p) => p.isTrending).slice(0, 8);
   const comboProducts = products.filter((p) => p.category === 'combo');
-
-  const categoryImages = (slug: (typeof categories)[number]['slug'], fallback: string) => {
-    const images = products
-      .filter((product) => product.category === slug)
-      .flatMap((product) => product.images)
-      .filter((image, index, all) => all.indexOf(image) === index)
-      .slice(0, 3);
-
-    while (images.length < 3) images.push(fallback);
-    return images;
-  };
+  const fashionVideos = fashionVideoList;
 
   return (
     <>
       {/* Section 2: Shop by Category */}
-      <section className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <section className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8">
+        <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
               Curated Wardrobe
@@ -45,15 +75,18 @@ export default function HomeSections() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((cat) => {
-            const images = categoryImages(cat.slug, cat.image);
+            const images = categoryCardImages[cat.slug];
             return (
             <Link
               key={cat.slug}
               href={`/${cat.slug}`}
               className="category-card group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-xl bg-[#e7e1d4]"
             >
-              <div className="category-image-track absolute inset-0">
-                {[...images, images[0]].map((image, index) => (
+              <div
+                className={`category-image-track category-image-track-${images.length} absolute inset-0`}
+                style={{ '--image-count': images.length } as React.CSSProperties}
+              >
+                {images.map((image, index) => (
                   <img
                     key={`${cat.slug}-${index}`}
                     src={image}
@@ -83,8 +116,8 @@ export default function HomeSections() {
 
       {/* Section 3: Trending / Bestselling Products */}
       <section className="border-y border-[#e5e1d8] bg-[#f3f0e8]/70">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-          <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+          <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
                 Customer Favourites
@@ -111,7 +144,7 @@ export default function HomeSections() {
       </section>
 
       {/* Section 4: Special Offers & Combo Collections */}
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <section className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
         <div className="overflow-hidden rounded-2xl bg-[#1a1a18] text-[#f7f5ef] shadow-xl">
           <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             <div className="p-8 sm:p-12 lg:col-span-6">
@@ -164,53 +197,76 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* Section 5: Customer Testimonials */}
+      {/* Section 5: Video testimonials */}
       <section className="border-t border-[#e5e1d8] bg-[#f3f0e8]/60">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-          <div className="mb-10 text-center">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
-              Loved Across India
-            </span>
+        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+          <div className="mb-6 text-center">
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1a1a18] sm:text-4xl">
-              What Our Customers Say
+              Testimonials
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {testimonials.map((t) => (
-              <div
-                key={t.id}
-                className="flex flex-col justify-between rounded-xl border border-[#e5e1d8] bg-[#fbfaf7] p-6 shadow-xs"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: t.rating }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-4 w-4 fill-[#d49a2a] text-[#d49a2a]"
-                        />
-                      ))}
-                    </div>
-                    <Quote className="h-5 w-5 text-[#d8cfb8]" />
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-[#4f4c45]">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#ece7dc] pt-4">
-                  <p className="text-sm font-bold text-[#1a1a18]">{t.name}</p>
-                  <p className="text-xs text-[#7a766d]">{t.location}</p>
-                  <p className="mt-1 text-[11px] font-medium text-[#a96f52]">
-                    Verified Buyer • {t.product}
-                  </p>
+          <div className="mx-auto grid max-w-[1200px] grid-cols-2 justify-items-center gap-4 sm:grid-cols-4">
+            {fashionVideos.map((video) => (
+              <div key={video.id} className="w-full max-w-[260px] overflow-hidden rounded-xl bg-[#1a1a18] shadow-sm">
+                <div className="relative aspect-[9/16]">
+                  <iframe
+                    src={selectedVideo ? 'about:blank' : `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=${video.id}&playsinline=1`}
+                    title={video.title}
+                    className="absolute inset-0 h-full w-full"
+                    loading="lazy"
+                    allow="autoplay; encrypted-media; gyroscope; picture-in-picture"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVideo(video)}
+                    aria-label={`Watch ${video.title}`}
+                    className="absolute inset-0 flex items-center justify-center bg-transparent text-white transition hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/55 shadow-lg">
+                      <Play className="ml-1 h-5 w-5 fill-current" />
+                    </span>
+                  </button>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {selectedVideo && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedVideo.title}
+          onClick={() => setSelectedVideo(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedVideo(null)}
+            aria-label="Close video"
+            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <div
+            className="relative h-[82vh] aspect-[9/16] overflow-hidden rounded-xl bg-black"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${selectedVideo.id}?autoplay=1&controls=1&playsinline=1&rel=0`}
+              title={selectedVideo.title}
+              className="absolute inset-0 h-full w-full"
+              allow="autoplay; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 }

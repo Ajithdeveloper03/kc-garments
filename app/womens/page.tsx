@@ -6,9 +6,7 @@ export default function WomensPage() {
   const items = getProductsByCategory('womens');
   return (
     <CategoryListing
-      eyebrow={cat.eyebrow}
       title={cat.name}
-      description={cat.description}
       items={items}
     />
   );

@@ -6,9 +6,7 @@ export default function ThunduPage() {
   const items = getProductsByCategory('thundu');
   return (
     <CategoryListing
-      eyebrow={cat.eyebrow}
       title={cat.name}
-      description={cat.description}
       items={items}
     />
   );

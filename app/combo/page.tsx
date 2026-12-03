@@ -6,9 +6,7 @@ export default function ComboPage() {
   const items = getProductsByCategory('combo');
   return (
     <CategoryListing
-      eyebrow={cat.eyebrow}
       title={cat.name}
-      description={cat.description}
       items={items}
     />
   );

@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+  basePath: '/kc-garments',
+  trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
   },

@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   Search,
   MapPin,
-  User,
+  PackageCheck,
   Heart,
   ShoppingCart,
   Menu,
@@ -61,17 +61,14 @@ export default function Header() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2.5 rounded-sm border border-transparent px-1.5 py-1 transition hover:border-white/30"
+            className="group flex shrink-0 items-center rounded-sm border border-transparent px-1.5 py-1 transition hover:border-white/30"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0c14b] font-display text-sm font-bold tracking-tight text-[#131921] shadow-sm">
-              KS
-            </div>
             <div className="leading-none">
-              <span className="block font-display text-base font-bold tracking-wide text-white sm:text-lg">
-                Kumaran <span className="text-[#f0c14b]">Shirts</span>
+              <span className="block font-display text-base font-bold tracking-wide sm:text-lg">
+                <span className="text-white">KC </span><span className="text-[#f0c14b]">Garments</span>
               </span>
-              <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.22em] text-stone-400">
-                by KC Garments
+              <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.22em] text-[#fb923c]">
+                Kumaran Shirts
               </span>
             </div>
           </Link>
@@ -80,8 +77,8 @@ export default function Header() {
           <div className="hidden shrink-0 items-center gap-1.5 rounded-sm border border-transparent px-2 py-1 text-left transition hover:border-white/30 lg:flex">
             <MapPin className="mt-1 h-4 w-4 text-[#f0c14b]" />
             <div className="leading-tight">
-              <span className="block text-[11px] text-stone-300">Shop</span>
-              <span className="block text-xs font-semibold text-white">Location</span>
+              <span className="block text-[11px] text-stone-300">Shop Location</span>
+              <span className="block text-xs font-semibold text-white">Tiruppur</span>
             </div>
           </div>
 
@@ -123,19 +120,19 @@ export default function Header() {
             </button>
           </form>
 
-          {/* Right Utility Actions: Account, Wishlist, Cart */}
+          {/* Right Utility Actions: Orders, Wishlist, Cart */}
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            {/* Account */}
+            {/* Orders */}
             <Link
-              href="/account"
+              href="/orders"
               className="flex items-center gap-2 rounded-sm border border-transparent px-2 py-1.5 transition hover:border-white/30"
-              title="Customer Service"
+              title="My Orders"
             >
-              <User className="h-5 w-5 text-stone-200" />
+              <PackageCheck className="h-5 w-5 text-stone-200" />
               <div className="hidden text-left leading-tight xl:block">
-                <span className="block text-[11px] text-stone-300">Hello, Guest</span>
+                <span className="block text-[11px] text-stone-300">Track</span>
                 <span className="block text-xs font-semibold text-white">
-                  Customer Service
+                  My Orders
                 </span>
               </div>
             </Link>
@@ -263,10 +260,10 @@ export default function Header() {
             <div className="flex items-center justify-between bg-[#131921] px-5 py-4 text-white">
               <div>
                 <p className="font-display text-base font-bold">
-                  Kumaran <span className="text-[#f0c14b]">Shirts</span>
+                  <span className="text-white">KC </span><span className="text-[#f0c14b]">Garments</span>
                 </p>
-                <p className="text-[10px] uppercase tracking-widest text-stone-400">
-                  KC Garments
+                <p className="text-[10px] uppercase tracking-widest text-[#fb923c]">
+                  Kumaran Shirts
                 </p>
               </div>
               <button
@@ -299,7 +296,7 @@ export default function Header() {
               <hr className="my-4 border-stone-200" />
 
               <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-widest text-stone-500">
-                Your Account
+                Your Shopping
               </p>
               <div className="flex flex-col gap-1">
                 <Link
@@ -308,13 +305,6 @@ export default function Header() {
                   className="rounded-md px-3 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-200/70"
                 >
                   My Orders
-                </Link>
-                <Link
-                  href="/account"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-200/70"
-                >
-                  Customer Service
                 </Link>
                 <Link
                   href="/wishlist"

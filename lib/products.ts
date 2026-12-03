@@ -17,6 +17,7 @@ export interface Product {
   name: string;
   category: CategorySlug;
   categoryLabel: string;
+  brand?: 'Kumaran Shirts' | 'Satvik Shirts';
   description: string;
   fabric: string;
   price: number;
@@ -107,6 +108,7 @@ export const products: Product[] = [
     name: 'Heritage Giza Linen Shirt',
     category: 'mens',
     categoryLabel: "Men's Shirts",
+    brand: 'Kumaran Shirts',
     description:
       'Woven from breathable linen-cotton yarn with a softly structured spread collar and mother-of-pearl buttons. Tailored for humid afternoons and crisp evening gatherings.',
     fabric: '55% European Linen, 45% Giza Cotton',
@@ -135,6 +137,7 @@ export const products: Product[] = [
     name: 'Midnight Oxford Formal Shirt',
     category: 'mens',
     categoryLabel: "Men's Shirts",
+    brand: 'Kumaran Shirts',
     description:
       'A signature Kumaran Shirts Oxford weave in deep ink navy. Pre-washed for softness with reinforced collar stays and a clean curved hem.',
     fabric: '100% Two-Ply Combed Cotton',
@@ -163,6 +166,7 @@ export const products: Product[] = [
     name: 'Madras Checks Casual Shirt',
     category: 'mens',
     categoryLabel: "Men's Shirts",
+    brand: 'Satvik Shirts',
     description:
       'Inspired by classic Tamil Nadu handloom checks, updated in a modern tailored fit with roll-up sleeve tabs.',
     fabric: '100% Yarn-Dyed Cotton',
@@ -187,6 +191,7 @@ export const products: Product[] = [
     name: 'Royal Silk-Blend Festive Shirt',
     category: 'mens',
     categoryLabel: "Men's Shirts",
+    brand: 'Satvik Shirts',
     description:
       'Lustrous cotton-silk festive shirt crafted to pair seamlessly with Thanjavur veshtis for weddings and temple celebrations.',
     fabric: '70% Mercerized Cotton, 30% Mulberry Silk',
@@ -308,8 +313,8 @@ export const products: Product[] = [
       { name: 'Cream / Antique Gold', hex: '#DFC99B' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1610030469983-98e550d6193c?${Q}`,
-      `https://images.unsplash.com/photo-1603481546238-487240415921?${Q}`,
+      '/kc-garments/hero/slide-2.png',
+      '/kc-garments/hero/Smiling%20Men%20in%20South%20Indian%20Attire.png',
     ],
     tag: 'Tradition Edit',
     isTrending: true,
@@ -439,8 +444,8 @@ export const products: Product[] = [
       { name: 'Ivory & Maroon Set', hex: '#7C2D36' },
     ],
     images: [
-      `https://images.unsplash.com/photo-1610030469983-98e550d6193c?${Q}`,
-      `https://images.unsplash.com/photo-1596755389378-c31d21fd1273?${Q}`,
+      '/kc-garments/hero/img--4.png',
+      '/kc-garments/hero/slide-1.png',
     ],
     tag: 'Best Value',
     isTrending: true,

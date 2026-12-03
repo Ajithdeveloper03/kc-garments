@@ -1,21 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mail, MapPin, Phone, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
-import { useStore } from '@/context/StoreContext';
+import { MapPin, Phone, Mail, ShieldCheck, Truck, RefreshCw, Facebook, Instagram, Youtube } from 'lucide-react';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const { showNotice } = useStore();
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    showNotice('Welcome to Kumaran Shirts! Subscribed for exclusive offers.');
-    setEmail('');
-  };
-
   return (
     <footer className="bg-[#181918] text-stone-300">
       {/* Trust Highlights Bar */}
@@ -53,42 +41,36 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="border-b border-white/10 bg-[#151614] px-4 py-3 text-center">
+        <span className="mr-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0c14b]">
+          Serving South India
+        </span>
+        <span className="text-xs font-medium text-stone-200">
+          Tamil Nadu <span className="px-1.5 text-[#f0c14b]">•</span> Kerala
+          <span className="px-1.5 text-[#f0c14b]">•</span> Andhra Pradesh
+          <span className="px-1.5 text-[#f0c14b]">•</span> Karnataka
+        </span>
+      </div>
+
       {/* Main Footer Columns */}
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-10">
         {/* Brand Column */}
         <div>
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0c14b] font-display text-sm font-bold text-[#131921]">
-              KS
-            </div>
+          <Link href="/" className="inline-flex items-center">
             <div>
-              <span className="block font-display text-lg font-bold text-white">
-                Kumaran <span className="text-[#f0c14b]">Shirts</span>
+              <span className="block font-display text-lg font-bold">
+                <span className="text-white">KC </span><span className="text-[#f0c14b]">Garments</span>
               </span>
-              <span className="block text-[9px] uppercase tracking-[0.22em] text-stone-400">
-                by KC Garments
+              <span className="block text-[9px] uppercase tracking-[0.22em] text-[#fb923c]">
+                Kumaran Shirts
               </span>
             </div>
           </Link>
           <p className="mt-4 text-xs leading-relaxed text-stone-400">
-            Crafted in Tamil Nadu by KC Garments. We blend South Indian textile heritage with
-            modern tailoring — bringing you breathable shirts, authentic veshtis, handloom
-            thundus, and everyday essentials.
+            KC Garments brings you Kumaran Shirts and Satvik Shirts, crafted for South Indian
+            textile heritage and everyday wear. We serve customers across Tamil Nadu, Kerala,
+            Andhra Pradesh, and Karnataka.
           </p>
-          <div className="mt-5 space-y-2 text-xs text-stone-400">
-            <p className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-[#f0c14b]" />
-              KC Garments, Textile Hub, Tiruchirappalli, TN
-            </p>
-            <p className="flex items-center gap-2">
-              <Phone className="h-3.5 w-3.5 text-[#f0c14b]" />
-              +91 98421 00456
-            </p>
-            <p className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5 text-[#f0c14b]" />
-              care@kumaranshirts.in
-            </p>
-          </div>
         </div>
 
         {/* Shop Links */}
@@ -164,37 +146,29 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Newsletter */}
+        {/* Location */}
         <div>
           <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white">
-            Stay in the Loop
+            Visit Our Location
           </h4>
-          <p className="text-xs leading-relaxed text-stone-400">
-            Join the Kumaran Shirts circle for festive Pongal &amp; Diwali edits, early access
-            to combo deals, and member-only savings.
-          </p>
-          <form onSubmit={handleSubscribe} className="mt-4 flex overflow-hidden rounded-md border border-white/15 bg-white/5">
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="w-full bg-transparent px-3 py-2.5 text-xs text-white placeholder:text-stone-400 focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Subscribe"
-              className="flex shrink-0 items-center justify-center bg-[#f0c14b] px-3.5 text-[#131921] transition hover:bg-[#e5b33a]"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
-          <div className="mt-5 flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
-            <span className="rounded border border-white/10 px-2 py-1">UPI</span>
-            <span className="rounded border border-white/10 px-2 py-1">Razorpay</span>
-            <span className="rounded border border-white/10 px-2 py-1">Visa / RuPay</span>
-            <span className="rounded border border-white/10 px-2 py-1">COD</span>
+          <div className="space-y-3 text-xs text-stone-400">
+            <p className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0 text-[#f0c14b]" />
+              <span>Location: Tiruppur, Tamil Nadu</span>
+            </p>
+            <a href="mailto:care@kumaranshirts.in" className="flex items-center gap-2 transition hover:text-white">
+              <Mail className="h-4 w-4 shrink-0 text-[#f0c14b]" />
+              care@kumaranshirts.in
+            </a>
+            <a href="tel:+919842100456" className="flex items-center gap-2 transition hover:text-white">
+              <Phone className="h-4 w-4 shrink-0 text-[#f0c14b]" />
+              +91 98421 00456
+            </a>
+            <div className="flex items-center gap-3 pt-1 text-stone-300" aria-label="Social media">
+              <a href="https://www.instagram.com/" aria-label="Instagram" className="transition hover:text-[#f0c14b]"><Instagram className="h-4 w-4" /></a>
+              <a href="https://www.facebook.com/" aria-label="Facebook" className="transition hover:text-[#f0c14b]"><Facebook className="h-4 w-4" /></a>
+              <a href="https://www.youtube.com/" aria-label="YouTube" className="transition hover:text-[#f0c14b]"><Youtube className="h-4 w-4" /></a>
+            </div>
           </div>
         </div>
       </div>
