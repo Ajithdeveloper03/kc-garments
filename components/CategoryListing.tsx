@@ -298,10 +298,10 @@ export default function CategoryListing({
           {filteredProducts.length === 0 ? (
             <div className="flex min-h-[320px] flex-col items-center justify-center rounded-xl border border-[#e5e1d8] bg-[#fbfaf7] p-8 text-center">
               <p className="font-display text-2xl font-semibold text-[#1a1a18]">
-                No matching products found
+                No items found
               </p>
               <p className="mt-2 text-sm text-[#6b6860]">
-                Try adjusting your price range, size, or search term.
+                Try changing the price, size, or search word.
               </p>
               <button
                 type="button"

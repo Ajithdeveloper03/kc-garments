@@ -1,6 +1,5 @@
 export type CategorySlug =
   | 'mens'
-  | 'womens'
   | 'dhoti'
   | 'thundu'
   | 'combo'
@@ -48,54 +47,45 @@ export const categories: CategoryInfo[] = [
     slug: 'mens',
     name: "Men's Shirts",
     shortName: "Men's",
-    eyebrow: 'Tailored Everyday',
+    eyebrow: 'Daily Wear',
     description:
-      'Breathable cotton, Giza linen, and crisp formal shirts crafted by KC Garments for effortless Indian summers and sharp evenings.',
+      'Soft cotton and linen shirts made by KC Garments. Cool and comfortable for hot days and office wear.',
     image: `https://images.unsplash.com/photo-1596755094514-f87e34085b2c?${Q}`,
-  },
-  {
-    slug: 'womens',
-    name: "Women's Wear",
-    shortName: "Women's",
-    eyebrow: 'Modern Elegance',
-    description:
-      'Graceful handloom kurtas, relaxed co-ords, and festive cotton silhouettes designed for all-day comfort.',
-    image: `https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?${Q}`,
   },
   {
     slug: 'dhoti',
     name: 'Dhoti / Veshti',
     shortName: 'Dhoti',
-    eyebrow: 'Heritage Weaves',
+    eyebrow: 'Traditional Wear',
     description:
-      'Authentic South Indian handloom veshtis with classic kasavu, zari, and temple borders for weddings and festive mornings.',
+      'Classic South Indian cotton dhotis with gold borders. Great for weddings and festivals.',
     image: `https://images.unsplash.com/photo-1610030469983-98e550d6193c?${Q}`,
   },
   {
     slug: 'thundu',
     name: 'Towels',
     shortName: 'Towels',
-    eyebrow: 'Pure Handloom',
+    eyebrow: 'Pure Cotton',
     description:
-      'Soft, absorbent 100% combed cotton handloom towels and angavastrams woven with traditional border detailing.',
+      'Soft 100% cotton towels and angavastrams with nice borders. Good for daily use.',
     image: `https://images.unsplash.com/photo-1583846783214-7229a91b20ed?${Q}`,
   },
   {
     slug: 'combo',
     name: 'Combo Offers',
     shortName: 'Combo Offers',
-    eyebrow: 'Curated Value Sets',
+    eyebrow: 'Value Packs',
     description:
-      'Thoughtfully paired shirt duos, festive shirt-and-veshti sets, and family packs at exclusive bundle savings.',
+      'Shirt packs and festival shirt-and-dhoti sets at special low prices.',
     image: `https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?${Q}`,
   },
   {
     slug: 'accessories',
     name: 'Accessories',
     shortName: 'Accessories',
-    eyebrow: 'Finishing Touches',
+    eyebrow: 'Daily Essentials',
     description:
-      'Full-grain leather belts, woven wallets, and pocket squares that elevate your Kumaran Shirts wardrobe.',
+      'Strong leather belts and slim wallets that match your Kumaran Shirts.',
     image: `https://images.unsplash.com/photo-1624222247344-550fb60583dc?${Q}`,
   },
 ];
@@ -110,7 +100,7 @@ export const products: Product[] = [
     categoryLabel: "Men's Shirts",
     brand: 'Kumaran Shirts',
     description:
-      'Woven from breathable linen-cotton yarn with a softly structured spread collar and mother-of-pearl buttons. Tailored for humid afternoons and crisp evening gatherings.',
+      'Light and cool linen-cotton shirt with a neat collar. Easy to wear all day in hot weather or for evening functions.',
     fabric: '55% European Linen, 45% Giza Cotton',
     price: 1499,
     originalPrice: 2199,
@@ -123,7 +113,10 @@ export const products: Product[] = [
       { name: 'Olive Mist', hex: '#6F765B' },
     ],
     images: [
-      '/kc-garments/KC-Garments-images/shirt1.jpg',
+      '/kc-garments/KC-Garments-images/shirt1.png',
+      '/kc-garments/KC-Garments-images/shirt5.png',
+      '/kc-garments/KC-Garments-images/shirt6.png',
+      '/kc-garments/KC-Garments-images/shirt2.png',
     ],
     tag: 'Bestseller',
     isTrending: true,
@@ -137,7 +130,7 @@ export const products: Product[] = [
     categoryLabel: "Men's Shirts",
     brand: 'Kumaran Shirts',
     description:
-      'A signature Kumaran Shirts Oxford weave in deep ink navy. Pre-washed for softness with reinforced collar stays and a clean curved hem.',
+      'A classic Kumaran Shirts formal shirt in dark navy blue. Soft feel, strong collar, and neat fit for office wear.',
     fabric: '100% Two-Ply Combed Cotton',
     price: 1299,
     originalPrice: 1799,
@@ -150,7 +143,10 @@ export const products: Product[] = [
       { name: 'Sky Blue', hex: '#93C5FD' },
     ],
     images: [
-      '/kc-garments/KC-Garments-images/shirt2.jpg',
+      '/kc-garments/KC-Garments-images/shirt2.png',
+      '/kc-garments/KC-Garments-images/shirt6.png',
+      '/kc-garments/KC-Garments-images/shirt1.png',
+      '/kc-garments/KC-Garments-images/shirt5.png',
     ],
     tag: 'New Arrival',
     isTrending: true,
@@ -164,7 +160,7 @@ export const products: Product[] = [
     categoryLabel: "Men's Shirts",
     brand: 'Satvik Shirts',
     description:
-      'Inspired by classic Tamil Nadu handloom checks, updated in a modern tailored fit with roll-up sleeve tabs.',
+      'Classic Tamil Nadu checks shirt in a neat fit. Soft cotton cloth, great for casual daily wear.',
     fabric: '100% Yarn-Dyed Cotton',
     price: 1099,
     originalPrice: 1599,
@@ -176,7 +172,10 @@ export const products: Product[] = [
       { name: 'Indigo Check', hex: '#2B3A67' },
     ],
     images: [
-      '/kc-garments/KC-Garments-images/shirt3.jpg',
+      '/kc-garments/KC-Garments-images/shirt3.png',
+      '/kc-garments/KC-Garments-images/shirt5.png',
+      '/kc-garments/KC-Garments-images/shirt4.png',
+      '/kc-garments/KC-Garments-images/shirt6.png',
     ],
     stock: 16,
   },
@@ -188,7 +187,7 @@ export const products: Product[] = [
     categoryLabel: "Men's Shirts",
     brand: 'Satvik Shirts',
     description:
-      'Lustrous cotton-silk festive shirt crafted to pair seamlessly with Thanjavur veshtis for weddings and temple celebrations.',
+      'Shiny cotton-silk festival shirt that matches well with dhotis for weddings and temple visits.',
     fabric: '70% Mercerized Cotton, 30% Mulberry Silk',
     price: 1899,
     originalPrice: 2599,
@@ -201,87 +200,14 @@ export const products: Product[] = [
       { name: 'Maroon Silk', hex: '#6B2737' },
     ],
     images: [
-      '/kc-garments/KC-Garments-images/shirt4.jpg',
+      '/kc-garments/KC-Garments-images/shirt4.png',
+      '/kc-garments/KC-Garments-images/shirt6.png',
+      '/kc-garments/KC-Garments-images/shirt1.png',
+      '/kc-garments/KC-Garments-images/shirt5.png',
     ],
     tag: 'Festive Edit',
+    isTrending: true,
     stock: 9,
-  },
-
-  // WOMEN'S
-  {
-    id: 'ks-wom-01',
-    slug: 'mullai-handloom-cotton-kurta',
-    name: 'Mullai Handloom Cotton Kurta',
-    category: 'womens',
-    categoryLabel: "Women's Wear",
-    description:
-      'Airy handloom cotton kurta with a delicately embroidered neckline, side pockets, and a fluid silhouette made for everyday grace.',
-    fabric: '100% Handloom Mulmul Cotton',
-    price: 1599,
-    originalPrice: 2299,
-    rating: 4.9,
-    reviews: 132,
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    colors: [
-      { name: 'Ivory', hex: '#F4F1EA' },
-      { name: 'Sage Green', hex: '#9CAF88' },
-      { name: 'Dusty Rose', hex: '#C89B9B' },
-    ],
-    images: [
-      '/kc-garments/KC-Garments-images/women1.jpg',
-    ],
-    tag: 'Editor Pick',
-    isTrending: true,
-    stock: 11,
-  },
-  {
-    id: 'ks-wom-02',
-    slug: 'meera-relaxed-linen-coord',
-    name: 'Meera Relaxed Linen Co-ord Set',
-    category: 'womens',
-    categoryLabel: "Women's Wear",
-    description:
-      'A minimalist two-piece linen co-ord set featuring a relaxed tunic and wide-leg trousers with an elasticated back waist.',
-    fabric: '60% Linen, 40% Breathable Viscose',
-    price: 2199,
-    originalPrice: 2999,
-    rating: 4.8,
-    reviews: 76,
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: [
-      { name: 'Warm Clay', hex: '#B78D76' },
-      { name: 'Oatmeal', hex: '#DDD3C5' },
-      { name: 'Jet Black', hex: '#1F1F1F' },
-    ],
-    images: [
-      '/kc-garments/KC-Garments-images/women2.jpg',
-    ],
-    isTrending: true,
-    stock: 8,
-  },
-  {
-    id: 'ks-wom-03',
-    slug: 'kaveri-block-print-anarkali',
-    name: 'Kaveri Block-Print Cotton Kurta Set',
-    category: 'womens',
-    categoryLabel: "Women's Wear",
-    description:
-      'Artisanal floral block-print kurta paired with a sheer kota dupatta. Ideal for festive brunches and family functions.',
-    fabric: '100% Pure Cotton',
-    price: 2499,
-    originalPrice: 3499,
-    rating: 4.8,
-    reviews: 64,
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: [
-      { name: 'Indigo Bloom', hex: '#2F4562' },
-      { name: 'Mustard Ochre', hex: '#C6923A' },
-    ],
-    images: [
-      '/kc-garments/KC-Garments-images/saree5.jpg',
-    ],
-    tag: 'Festive',
-    stock: 10,
   },
 
   // DHOTI
@@ -292,7 +218,7 @@ export const products: Product[] = [
     category: 'dhoti',
     categoryLabel: 'Dhoti / Veshti',
     description:
-      'Authentic 4-muzham South Indian handloom veshti woven in fine 100s count cotton with a regal 2-inch antique gold zari border.',
+      'Pure South Indian cotton dhoti (4 muzham) with a rich 2-inch gold zari border. Best for weddings and festivals.',
     fabric: '100% Fine Combed Cotton with Zari Border',
     price: 1199,
     originalPrice: 1599,
@@ -305,6 +231,9 @@ export const products: Product[] = [
     ],
     images: [
       '/kc-garments/KC-Garments-images/vesti1.webp',
+      '/kc-garments/KC-Garments-images/vesti2.jpg',
+      '/kc-garments/KC-Garments-images/vesti3.jpeg',
+      '/kc-garments/KC-Garments-images/vesti4.jpeg',
     ],
     tag: 'Tradition Edit',
     isTrending: true,
@@ -317,7 +246,7 @@ export const products: Product[] = [
     category: 'dhoti',
     categoryLabel: 'Dhoti / Veshti',
     description:
-      'Effortless ready-to-wear dhoti with adjustable velcro waist and a concealed zippered pocket for phone and wallet.',
+      'Easy ready-to-wear dhoti with a velcro waist and a hidden zip pocket for your phone and wallet.',
     fabric: '100% Pure Mercerized Cotton',
     price: 949,
     originalPrice: 1299,
@@ -330,8 +259,12 @@ export const products: Product[] = [
     ],
     images: [
       '/kc-garments/KC-Garments-images/vesti2.jpg',
+      '/kc-garments/KC-Garments-images/vesti3.jpeg',
+      '/kc-garments/KC-Garments-images/vesti4.jpeg',
+      '/kc-garments/KC-Garments-images/vesti1.webp',
     ],
     tag: 'Easy Wear',
+    isTrending: true,
     stock: 19,
   },
 
@@ -343,7 +276,7 @@ export const products: Product[] = [
     category: 'thundu',
     categoryLabel: 'Thundu',
     description:
-      'Soft, highly absorbent pure cotton thundu with hand-knotted tassels and traditional border stripes. An essential everyday companion.',
+      'Soft pure cotton towel with traditional border stripes. Dries fast and feels good for daily use.',
     fabric: '100% Pure Handloom Cotton',
     price: 399,
     originalPrice: 549,
@@ -356,6 +289,9 @@ export const products: Product[] = [
     ],
     images: [
       '/kc-garments/KC-Garments-images/thundu1.jpeg',
+      '/kc-garments/KC-Garments-images/thundu2.jpeg',
+      '/kc-garments/KC-Garments-images/thundu3.jpeg',
+      '/kc-garments/KC-Garments-images/thundu4.jpeg',
     ],
     isTrending: true,
     stock: 35,
@@ -367,7 +303,7 @@ export const products: Product[] = [
     category: 'thundu',
     categoryLabel: 'Thundu',
     description:
-      'Ceremonial silk-cotton angavastram with woven temple motifs along the border, tailored to complement wedding veshtis.',
+      'Silk-cotton angavastram with a temple border design. Matches nicely with wedding dhotis.',
     fabric: '65% Cotton, 35% Art Silk',
     price: 699,
     originalPrice: 999,
@@ -380,6 +316,9 @@ export const products: Product[] = [
     ],
     images: [
       '/kc-garments/KC-Garments-images/thundu2.jpeg',
+      '/kc-garments/KC-Garments-images/thundu3.jpeg',
+      '/kc-garments/KC-Garments-images/thundu4.jpeg',
+      '/kc-garments/KC-Garments-images/thundu1.jpeg',
     ],
     tag: 'Wedding Special',
     stock: 18,
@@ -393,7 +332,7 @@ export const products: Product[] = [
     category: 'combo',
     categoryLabel: 'Combo Offers',
     description:
-      'Two of our bestselling Kumaran Shirts in timeless neutral tones, bundled together for effortless weekday-to-weekend dressing.',
+      'Pack of 2 top-selling Kumaran Shirts in classic colors. Good for office and daily wear.',
     fabric: '100% Combed Giza Cotton',
     price: 2199,
     originalPrice: 3198,
@@ -405,8 +344,10 @@ export const products: Product[] = [
       { name: 'Sand & Olive', hex: '#C9B8A0' },
     ],
     images: [
-      '/kc-garments/KC-Garments-images/combo%201.jpeg',
-      '/kc-garments/KC-Garments-images/shirt6.jpg',
+      '/kc-garments/KC-Garments-images/combo1.png',
+      '/kc-garments/KC-Garments-images/shirt6.png',
+      '/kc-garments/KC-Garments-images/shirt5.png',
+      '/kc-garments/KC-Garments-images/combo2.jpeg',
     ],
     tag: 'Save 31%',
     isTrending: true,
@@ -419,7 +360,7 @@ export const products: Product[] = [
     category: 'combo',
     categoryLabel: 'Combo Offers',
     description:
-      'Complete traditional 3-piece ensemble: silk-blend festive shirt, 4-muzham kasavu zari veshti, and matching border angavastram in a gift box.',
+      'Complete 3-piece festival set: silk-blend shirt, gold border dhoti, and matching towel in a gift box.',
     fabric: 'Cotton-Silk & Pure Handloom Cotton',
     price: 2899,
     originalPrice: 4199,
@@ -431,7 +372,10 @@ export const products: Product[] = [
       { name: 'Ivory & Maroon Set', hex: '#7C2D36' },
     ],
     images: [
-      '/kc-garments/KC-Garments-images/combo.jpg',
+      '/kc-garments/KC-Garments-images/combo2.jpeg',
+      '/kc-garments/KC-Garments-images/vesti1.webp',
+      '/kc-garments/KC-Garments-images/shirt4.png',
+      '/kc-garments/KC-Garments-images/thundu2.jpeg',
     ],
     tag: 'Best Value',
     isTrending: true,
@@ -446,7 +390,7 @@ export const products: Product[] = [
     category: 'accessories',
     categoryLabel: 'Accessories',
     description:
-      'Hand-finished full-grain leather belt with a brushed antique brass buckle that ages gracefully with every wear.',
+      'Strong pure leather belt with a neat brass buckle. Lasts long and looks great.',
     fabric: '100% Full-Grain Leather',
     price: 799,
     originalPrice: 1199,
@@ -459,6 +403,9 @@ export const products: Product[] = [
     ],
     images: [
       '/kc-garments/KC-Garments-images/accessories1.jpg',
+      '/kc-garments/KC-Garments-images/accessories2.jpg',
+      '/kc-garments/KC-Garments-images/accessories3.jpg',
+      '/kc-garments/KC-Garments-images/accessories1.jpg',
     ],
     stock: 22,
   },
@@ -469,7 +416,7 @@ export const products: Product[] = [
     category: 'accessories',
     categoryLabel: 'Accessories',
     description:
-      'Slim bifold wallet with RFID protection, 6 card slots, and a crisp currency divider.',
+      'Slim leather wallet with 6 card slots and a neat cash pocket.',
     fabric: 'Genuine Vegetable-Tanned Leather',
     price: 599,
     originalPrice: 899,
@@ -481,6 +428,9 @@ export const products: Product[] = [
       { name: 'Obsidian', hex: '#1C1C1C' },
     ],
     images: [
+      '/kc-garments/KC-Garments-images/accessories3.jpg',
+      '/kc-garments/KC-Garments-images/accessories2.jpg',
+      '/kc-garments/KC-Garments-images/accessories1.jpg',
       '/kc-garments/KC-Garments-images/accessories3.jpg',
     ],
     stock: 28,
@@ -502,39 +452,39 @@ export interface HeroSlide {
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
-    eyebrow: 'KUMARAN SHIRTS • SOUTH INDIAN HERITAGE',
-    heading: 'Wear Your Roots with Timeless Grace.',
+    eyebrow: 'KUMARAN SHIRTS • TRADITIONAL WEAR',
+    heading: 'Classic South Indian Style for Every Festival.',
     description:
-      'Authentic Thanjavur kasavu veshtis paired with lustrous silk-blend and Giza cotton shirts crafted by KC Garments for weddings and festivals.',
-    offer: 'FLAT 30% OFF + FREE SHIPPING ABOVE ₹1,499',
+      'Pure cotton dhotis with gold borders and silk-blend shirts from KC Garments. Made for weddings and festivals.',
+    offer: 'FLAT 30% OFF + FREE DELIVERY ABOVE ₹1,499',
     ctaText: 'Shop Dhoti & Shirts',
     ctaHref: '/dhoti',
-    image: '/hero/Smiling%20Men%20in%20South%20Indian%20Attire.png',
-    modelCaption: 'Festive Shirt & Veshti Edit',
+    image: '/hero/banner%201%20(2).png',
+    modelCaption: 'Festival Shirt & Dhoti Set',
   },
   {
     id: 2,
-    eyebrow: 'MEN’S EVERYDAY COLLECTION',
-    heading: 'Refined Casuals. Tailored for Every Day.',
+    eyebrow: 'MEN’S DAILY WEAR',
+    heading: 'Simple, Cool Cotton Shirts Made for Every Day.',
     description:
-      'Discover breathable cotton shirts, crisp tees, and effortless layers designed for Indian summers and sharp weekend outings.',
+      'Soft cotton and linen shirts made for Indian weather. Great for office wear, outings, and daily use.',
     offer: 'BUY 2 SHIRTS AT ₹2,199 (SAVE 31%)',
-    ctaText: 'Shop Men’s Wear',
+    ctaText: 'Shop Men’s Shirts',
     ctaHref: '/mens',
-    image: '/hero/Stylish%20Friends%20Walking%20Together.png',
-    modelCaption: 'Everyday Casuals & Duos',
+    image: '/hero/banner%202%20(2).png',
+    modelCaption: 'Daily Wear Shirts',
   },
   {
     id: 3,
-    eyebrow: 'KC GARMENTS FAMILY & COMBO OFFERS',
-    heading: 'Curated Combos. Style for Everyone.',
+    eyebrow: 'KC GARMENTS COMBO OFFERS',
+    heading: 'Value Combo Packs for Every Family at Best Prices.',
     description:
-      'Upgrade your wardrobe with our bestselling family packs, winter layers, and value combo sets at exclusive KC Garments pricing.',
+      'Save more with our top-selling shirt packs and festival gift sets at special KC Garments prices every day.',
     offer: 'UP TO 31% OFF ON COMBO OFFERS',
-    ctaText: 'Explore Combo Offers',
+    ctaText: 'See Combo Offers',
     ctaHref: '/combo',
-    image: '/hero/Stylish%20Trio%20in%20Colorful%20Hoodies.png',
-    modelCaption: 'Family & Value Combo Edit',
+    image: '/hero/banner%203%20(2).png',
+    modelCaption: 'Value Combo Packs',
   },
 ];
 
@@ -546,7 +496,7 @@ export const testimonials = [
     rating: 5,
     product: 'Heritage Giza Linen Shirt',
     quote:
-      'The linen-cotton weave from Kumaran Shirts is unbeatable in Chennai weather. Stitching and collar structure feel genuinely luxury at half the boutique price.',
+      'This linen-cotton shirt from Kumaran Shirts is very cool for Chennai heat. The stitching and collar look great for the price.',
   },
   {
     id: 2,
@@ -555,7 +505,7 @@ export const testimonials = [
     rating: 5,
     product: 'Grand Festive Shirt, Veshti & Thundu Set',
     quote:
-      'Ordered the 3-piece festive combo for my brother’s engagement. The kasavu border has a rich subtle sheen and the packaging from KC Garments was gift-ready.',
+      'Bought the 3-piece festival combo for my brother’s engagement. The gold border looks very nice and the box is ready for gifting.',
   },
   {
     id: 3,
@@ -564,16 +514,7 @@ export const testimonials = [
     rating: 5,
     product: 'Executive Cotton Shirt Duo',
     quote:
-      'I have bought four shirts from Kumaran Shirts this year. Zero shrinkage after washes and the fit around the shoulders is spot on.',
-  },
-  {
-    id: 4,
-    name: 'Priya Dharshini',
-    location: 'Coimbatore, Tamil Nadu',
-    rating: 5,
-    product: 'Mullai Handloom Cotton Kurta',
-    quote:
-      'So breathable and elegant! I love that the kurta comes with deep side pockets and such a soft, skin-friendly finish.',
+      'I bought four shirts from Kumaran Shirts this year. No shrinking after washing and the fit is very good.',
   },
 ];
 

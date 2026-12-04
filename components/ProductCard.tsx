@@ -13,7 +13,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
-  const { addToCart, startBuyNow, toggleWishlist, isInWishlist } = useStore();
+  const { addToCart, startBuyNow, toggleWishlist, isInWishlist, requireAuth } = useStore();
 
   const [selectedSize, setSelectedSize] = useState(product.sizes[0] || 'Free Size');
   const [selectedColor, setSelectedColor] = useState(
@@ -25,20 +25,24 @@ export default function ProductCard({ product }: ProductCardProps) {
   const wishlisted = isInWishlist(product.id);
 
   const handleAddToCart = () => {
-    addToCart(product, selectedSize, selectedColor, 1);
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1500);
+    requireAuth('Please login or create an account to add items to your cart.', () => {
+      addToCart(product, selectedSize, selectedColor, 1);
+      setJustAdded(true);
+      setTimeout(() => setJustAdded(false), 1500);
+    });
   };
 
   const handleBuyNow = () => {
-    startBuyNow(product, selectedSize, selectedColor, 1);
-    const params = new URLSearchParams({
-      mode: 'buynow',
-      product: product.slug,
-      size: selectedSize,
-      color: selectedColor,
+    requireAuth('Please login or create an account to buy now.', () => {
+      startBuyNow(product, selectedSize, selectedColor, 1);
+      const params = new URLSearchParams({
+        mode: 'buynow',
+        product: product.slug,
+        size: selectedSize,
+        color: selectedColor,
+      });
+      router.push(`/checkout?${params.toString()}`);
     });
-    router.push(`/checkout?${params.toString()}`);
   };
 
   return (

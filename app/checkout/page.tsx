@@ -33,6 +33,10 @@ function CheckoutContent() {
   const {
     cart,
     buyNowItem,
+    user,
+    openAuthModal,
+    requireAuth,
+    updateUserProfile,
     updateQuantity,
     updateBuyNowQuantity,
     placeOrder,
@@ -49,11 +53,28 @@ function CheckoutContent() {
     fullName: '',
     email: '',
     phone: '',
+    altPhone: '',
     address: '',
     city: 'Tiruchirappalli',
     state: 'Tamil Nadu',
     pincode: '',
   });
+  const [editingDelivery, setEditingDelivery] = useState(false);
+
+  React.useEffect(() => {
+    if (user) {
+      setForm({
+        fullName: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
+        altPhone: user.altPhone || '',
+        address: user.address || '',
+        city: user.city || 'Tiruchirappalli',
+        state: user.state || 'Tamil Nadu',
+        pincode: user.pincode || '',
+      });
+    }
+  }, [user]);
 
   const urlFallbackItem = React.useMemo(() => {
     if (!isBuyNowMode || !urlProductSlug) return null;
@@ -127,8 +148,7 @@ function CheckoutContent() {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const proceedOrderSubmit = async () => {
     if (activeItems.length === 0) return;
 
     if (paymentMethod === 'cod') {
@@ -179,6 +199,19 @@ function CheckoutContent() {
     }, 1000);
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (activeItems.length === 0) return;
+    requireAuth('Please login or create an account to submit your order.', () => {
+      if (!form.phone.trim() || !form.address.trim() || !form.pincode.trim()) {
+        setEditingDelivery(true);
+        showNotice('Please add your mobile number and delivery address.');
+        return;
+      }
+      void proceedOrderSubmit();
+    });
+  };
+
   if (!hydrated) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-20 text-center text-sm text-[#6b6860]">
@@ -200,8 +233,7 @@ function CheckoutContent() {
           Thank you, {confirmedOrder.customer.fullName}!
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#6b6860]">
-          Your Kumaran Shirts order has been received and is being prepared by KC
-          Garments. A confirmation has been sent to{' '}
+          We got your order and KC Garments is packing it now. We sent a message to{' '}
           <strong className="text-[#1a1a18]">{confirmedOrder.customer.email}</strong>.
         </p>
 
@@ -269,7 +301,7 @@ function CheckoutContent() {
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
       <div className="mb-8 border-b border-[#e5e1d8] pb-5">
         <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
-          {isBuyNowMode ? 'Express Buy Now Checkout' : 'Secure Cart Checkout'}
+          {isBuyNowMode ? 'Quick Buy Checkout' : 'Safe Cart Checkout'}
         </span>
         <h1 className="mt-1 font-display text-3xl font-semibold text-[#1a1a18] sm:text-4xl">
           Order Summary &amp; Checkout
@@ -412,117 +444,203 @@ function CheckoutContent() {
             </div>
           </section>
 
-          {/* 2. Customer & Delivery Address */}
+          {/* 2. Customer & Delivery Address (Saved from Login, with Change option) */}
           <section className="overflow-hidden rounded-xl border border-[#e5e1d8] bg-[#fbfaf7] shadow-xs">
-            <div className="flex items-center gap-2.5 bg-[#232f3e] px-6 py-3.5 text-white">
-              <span className="flex h-6 w-6 items-center justify-center rounded bg-[#f0c14b] text-xs font-bold text-[#131921]">
-                2
-              </span>
-              <h2 className="text-sm font-bold uppercase tracking-wider">
-                Delivery Address &amp; Contact
-              </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#232f3e] px-6 py-3.5 text-white">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-6 w-6 items-center justify-center rounded bg-[#f0c14b] text-xs font-bold text-[#131921]">
+                  2
+                </span>
+                <h2 className="text-sm font-bold uppercase tracking-wider">
+                  Delivery Address &amp; Contact
+                </h2>
+              </div>
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => setEditingDelivery((v) => !v)}
+                  className="rounded-md border border-[#f0c14b]/60 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#f0c14b] transition hover:bg-[#f0c14b] hover:text-[#131921]"
+                >
+                  {editingDelivery ? 'Cancel' : 'Change'}
+                </button>
+              )}
             </div>
 
-            <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
-              <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  name="fullName"
-                  required
-                  value={form.fullName}
-                  onChange={handleChange}
-                  placeholder="e.g. Ajith Kumar"
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
+            {!user ? (
+              <div className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-sm font-semibold text-[#1a1a18]">
+                    Login to see your saved delivery details
+                  </p>
+                  <p className="mt-1 text-xs text-[#6b6860]">
+                    Your name, mobile number, and address are saved when you create your account.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal({ defaultMode: 'register' })}
+                  className="shrink-0 rounded-md bg-[#1a1a18] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#f0c14b] transition hover:bg-[#32322e]"
+                >
+                  Login / Create Account
+                </button>
               </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
+            ) : !editingDelivery ? (
+              <div className="space-y-3 p-6 text-sm">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                  <p className="font-bold text-[#1a1a18]">{form.fullName}</p>
+                  <p className="text-xs text-[#6b6860]">{form.email}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-[#4f4c45]">
+                  <span>
+                    Mobile: <strong className="text-[#1a1a18]">{form.phone || 'Not added'}</strong>
+                  </span>
+                  {form.altPhone && (
+                    <span>
+                      Alternative Number:{' '}
+                      <strong className="text-[#1a1a18]">{form.altPhone}</strong>
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs leading-relaxed text-[#4f4c45]">
+                  Address:{' '}
+                  <strong className="text-[#1a1a18]">
+                    {form.address
+                      ? `${form.address}, ${form.city}, ${form.state} - ${form.pincode}`
+                      : 'Not added yet — click Change Address / Phone'}
+                  </strong>
+                </p>
               </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  Mobile Number *
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  required
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="+91 98765 43210"
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
+            ) : (
+              <div className="space-y-4 p-6">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      Mobile Number *
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="+91 98765 43210"
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      Alternative Number
+                    </label>
+                    <input
+                      type="tel"
+                      name="altPhone"
+                      value={form.altPhone}
+                      onChange={handleChange}
+                      placeholder="Optional second number"
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      Street Address / Flat / Landmark *
+                    </label>
+                    <input
+                      type="text"
+                      name="address"
+                      required
+                      value={form.address}
+                      onChange={handleChange}
+                      placeholder="Door No., Street Name, Area"
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      City *
+                    </label>
+                    <input
+                      type="text"
+                      name="city"
+                      required
+                      value={form.city}
+                      onChange={handleChange}
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      State *
+                    </label>
+                    <input
+                      type="text"
+                      name="state"
+                      required
+                      value={form.state}
+                      onChange={handleChange}
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
+                      PIN Code *
+                    </label>
+                    <input
+                      type="text"
+                      name="pincode"
+                      required
+                      pattern="[0-9]{6}"
+                      title="Enter a valid 6-digit Indian PIN code"
+                      value={form.pincode}
+                      onChange={handleChange}
+                      placeholder="621216"
+                      className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingDelivery(false)}
+                    className="rounded-md border border-[#d8d3c8] bg-white px-4 py-2 text-xs font-semibold text-[#4f4c45] hover:border-[#1a1a18]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateUserProfile({
+                        email: form.email.trim().toLowerCase(),
+                        phone: form.phone.trim(),
+                        altPhone: form.altPhone.trim() || undefined,
+                        address: form.address.trim(),
+                        city: form.city.trim(),
+                        state: form.state.trim(),
+                        pincode: form.pincode.trim(),
+                      });
+                      setEditingDelivery(false);
+                    }}
+                    className="rounded-md bg-[#1a1a18] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#f0c14b] hover:bg-[#32322e]"
+                  >
+                    Save Changes
+                  </button>
+                </div>
               </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  Street Address / Flat / Landmark *
-                </label>
-                <input
-                  type="text"
-                  name="address"
-                  required
-                  value={form.address}
-                  onChange={handleChange}
-                  placeholder="Door No., Street Name, Area"
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  City *
-                </label>
-                <input
-                  type="text"
-                  name="city"
-                  required
-                  value={form.city}
-                  onChange={handleChange}
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  State *
-                </label>
-                <input
-                  type="text"
-                  name="state"
-                  required
-                  value={form.state}
-                  onChange={handleChange}
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#57544d]">
-                  PIN Code *
-                </label>
-                <input
-                  type="text"
-                  name="pincode"
-                  required
-                  pattern="[0-9]{6}"
-                  title="Enter a valid 6-digit Indian PIN code"
-                  value={form.pincode}
-                  onChange={handleChange}
-                  placeholder="621216"
-                  className="w-full rounded-md border border-[#d8d3c8] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#1a1a18] focus:outline-none"
-                />
-              </div>
-            </div>
+            )}
           </section>
 
           {/* 3. Payment Options */}
@@ -562,8 +680,7 @@ function CheckoutContent() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-[#6b6860]">
-                    Pay instantly via GPay, PhonePe, Paytm UPI, Credit/Debit Cards, or
-                    NetBanking powered by Razorpay.
+                    Pay easily with GPay, PhonePe, Paytm UPI, Cards, or NetBanking.
                   </p>
                 </div>
               </label>
@@ -588,8 +705,7 @@ function CheckoutContent() {
                     Cash on Delivery (COD)
                   </span>
                   <p className="mt-1 text-xs text-[#6b6860]">
-                    Pay in cash or UPI right at your doorstep when your KC Garments
-                    parcel arrives.
+                    Pay by cash or UPI when your order reaches your home.
                   </p>
                 </div>
               </label>
@@ -665,7 +781,7 @@ function CheckoutContent() {
 
             <p className="mt-3.5 flex items-center justify-center gap-1.5 text-[11px] text-[#6b6860]">
               <ShieldCheck className="h-4 w-4 text-[#3f6a3c]" />
-              Safe and Secure Payments • 100% Authentic KC Garments
+              Safe Payment • Original KC Garments
             </p>
           </div>
         </div>

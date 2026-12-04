@@ -39,13 +39,13 @@ export default function WishlistPage() {
             No saved items yet
           </h2>
           <p className="mt-2 max-w-md text-sm text-[#6b6860]">
-            Tap the heart icon on any Kumaran Shirts product to save it here for later.
+            Click the heart icon on any product to save it here.
           </p>
           <Link
             href="/mens"
             className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#1a1a18] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#f0c14b]"
           >
-            Explore Collection
+            See All Items
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

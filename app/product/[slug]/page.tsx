@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
+  ChevronLeft,
   ChevronRight,
   Heart,
   Minus,
@@ -14,6 +15,7 @@ import {
   Star,
   Truck,
   Zap,
+  ZoomIn,
 } from 'lucide-react';
 import {
   formatINR,
@@ -30,9 +32,11 @@ export default function ProductDetailPage() {
   const slug = typeof params?.slug === 'string' ? params.slug : '';
   const product = getProductBySlug(slug);
 
-  const { addToCart, startBuyNow, toggleWishlist, isInWishlist } = useStore();
+  const { addToCart, startBuyNow, toggleWishlist, isInWishlist, requireAuth } = useStore();
 
   const [activeImage, setActiveImage] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [selectedSize, setSelectedSize] = useState(product?.sizes[0] || 'Free Size');
   const [selectedColor, setSelectedColor] = useState(
     product?.colors[0]?.name || 'Standard'
@@ -64,13 +68,35 @@ export default function ProductDetailPage() {
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
 
+  const VIEW_LABELS = ['Front View', 'Back View', 'Top View', 'Bottom View'];
+  const galleryImages =
+    product.images.length >= 4
+      ? product.images.slice(0, 4)
+      : [
+          product.images[0],
+          product.images[1] || product.images[0],
+          product.images[2] || product.images[0],
+          product.images[3] || product.images[0],
+        ];
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setZoomOrigin({ x: Math.max(0, Math.min(100, x)), y: Math.max(0, Math.min(100, y)) });
+  };
+
   const handleAddToCart = () => {
-    addToCart(product, selectedSize, selectedColor, quantity);
+    requireAuth('Please login or create an account to add items to your cart.', () => {
+      addToCart(product, selectedSize, selectedColor, quantity);
+    });
   };
 
   const handleBuyNow = () => {
-    startBuyNow(product, selectedSize, selectedColor, quantity);
-    router.push('/checkout?mode=buynow');
+    requireAuth('Please login or create an account to buy now.', () => {
+      startBuyNow(product, selectedSize, selectedColor, quantity);
+      router.push('/checkout?mode=buynow');
+    });
   };
 
   return (
@@ -92,41 +118,96 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Image Gallery */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#e5e1d8] bg-[#ede8dd]">
+          <div
+            onMouseEnter={() => setIsZoomed(true)}
+            onMouseLeave={() => setIsZoomed(false)}
+            onMouseMove={handleMouseMove}
+            onClick={() => setIsZoomed((z) => !z)}
+            className="group relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[#e5e1d8] bg-[#ede8dd]"
+          >
             <img
-              src={product.images[activeImage] || product.images[0]}
-              alt={product.name}
-              className="h-full w-full object-cover object-top"
+              src={galleryImages[activeImage] || galleryImages[0]}
+              alt={`${product.name} - ${VIEW_LABELS[activeImage]}`}
+              style={{
+                transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                transform: isZoomed ? 'scale(2.2)' : 'scale(1)',
+              }}
+              className="h-full w-full object-cover object-top transition-transform duration-150 ease-out"
             />
             {discount > 0 && (
-              <span className="absolute left-4 top-4 rounded-md bg-[#1a1a18] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#f0c14b]">
+              <span className="pointer-events-none absolute left-4 top-4 rounded-md bg-[#1a1a18] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#f0c14b]">
                 {discount}% OFF
               </span>
             )}
+
+            {/* Current View Label & Zoom Hint */}
+            <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+              <span className="rounded-md bg-[#1a1a18]/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+                {VIEW_LABELS[activeImage]}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#1a1a18] shadow-xs backdrop-blur-xs">
+                <ZoomIn className="h-3.5 w-3.5 text-[#ea580c]" />
+                {isZoomed ? 'Zoom Active' : 'Hover to Zoom'}
+              </span>
+            </div>
+
+            {/* Prev / Next Arrows */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveImage((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+              }}
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1a1a18] shadow-md transition hover:bg-white"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveImage((prev) => (prev + 1) % galleryImages.length);
+              }}
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1a1a18] shadow-md transition hover:bg-white"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
 
-          {product.images.length > 1 && (
-            <div className="mt-4 flex gap-3">
-              {product.images.map((img, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActiveImage(idx)}
-                  className={`h-20 w-16 overflow-hidden rounded-lg border-2 transition ${
-                    activeImage === idx
-                      ? 'border-[#1a1a18]'
-                      : 'border-transparent opacity-70 hover:opacity-100'
-                  }`}
-                >
+          {/* 4 Labeled Thumbnail Views */}
+          <div className="mt-4 grid grid-cols-4 gap-2.5 sm:gap-3">
+            {galleryImages.map((img, idx) => (
+              <button
+                key={VIEW_LABELS[idx]}
+                type="button"
+                onClick={() => setActiveImage(idx)}
+                className={`group flex flex-col overflow-hidden rounded-xl border-2 bg-[#fbfaf7] transition ${
+                  activeImage === idx
+                    ? 'border-[#1a1a18] shadow-sm'
+                    : 'border-[#e5e1d8] opacity-80 hover:border-[#a96f52] hover:opacity-100'
+                }`}
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#ede8dd]">
                   <img
                     src={img}
-                    alt={`${product.name} view ${idx + 1}`}
-                    className="h-full w-full object-cover object-top"
+                    alt={`${product.name} - ${VIEW_LABELS[idx]}`}
+                    className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
                   />
-                </button>
-              ))}
-            </div>
-          )}
+                </div>
+                <span
+                  className={`w-full py-1.5 text-center text-[11px] font-semibold ${
+                    activeImage === idx
+                      ? 'bg-[#1a1a18] text-[#f0c14b]'
+                      : 'text-[#4f4c45]'
+                  }`}
+                >
+                  {VIEW_LABELS[idx]}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Product Info */}
@@ -175,7 +256,7 @@ export default function ProductDetailPage() {
           </p>
 
           <p className="mt-3 text-xs text-[#6b6860]">
-            <strong className="text-[#1a1a18]">Fabric &amp; Craft:</strong> {product.fabric}
+            <strong className="text-[#1a1a18]">Cloth:</strong> {product.fabric}
           </p>
 
           {/* Color Selector */}
@@ -317,7 +398,7 @@ export default function ProductDetailPage() {
       {related.length > 0 && (
         <section className="mt-20 border-t border-[#e5e1d8] pt-14">
           <h2 className="mb-8 font-display text-2xl font-semibold text-[#1a1a18] sm:text-3xl">
-            You May Also Like
+            More Items for You
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (

@@ -14,8 +14,8 @@ export default function Footer() {
               <Truck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Free Pan-India Shipping</p>
-              <p className="text-xs text-stone-400">On all orders above ₹1,499</p>
+              <p className="text-sm font-semibold text-white">Free Delivery</p>
+              <p className="text-xs text-stone-400">On orders above ₹1,499</p>
             </div>
           </div>
 
@@ -24,8 +24,8 @@ export default function Footer() {
               <RefreshCw className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Easy 7-Day Returns</p>
-              <p className="text-xs text-stone-400">Hassle-free size exchanges &amp; refunds</p>
+              <p className="text-sm font-semibold text-white">Easy 7-Day Return</p>
+              <p className="text-xs text-stone-400">Easy size change and refund</p>
             </div>
           </div>
 
@@ -34,8 +34,8 @@ export default function Footer() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">100% Secure Checkout</p>
-              <p className="text-xs text-stone-400">Razorpay UPI, Cards &amp; Cash on Delivery</p>
+              <p className="text-sm font-semibold text-white">Safe Payment</p>
+              <p className="text-xs text-stone-400">UPI, Cards &amp; Cash on Delivery</p>
             </div>
           </div>
         </div>
@@ -57,36 +57,28 @@ export default function Footer() {
         {/* Brand Column */}
         <div>
           <Link href="/" className="inline-flex items-center">
-            <div>
-              <span className="block font-display text-lg font-bold">
-                <span className="text-white">KC </span><span className="text-[#f0c14b]">Garments</span>
-              </span>
-              <span className="block text-[9px] uppercase tracking-[0.22em] text-[#fb923c]">
-                Kumaran Shirts
-              </span>
-            </div>
+            <img
+              src="/kc-garments/hero/logo.png"
+              alt="KC Garments"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
           <p className="mt-4 text-xs leading-relaxed text-stone-400">
-            KC Garments brings you Kumaran Shirts and Satvik Shirts, crafted for South Indian
-            textile heritage and everyday wear. We serve customers across Tamil Nadu, Kerala,
-            Andhra Pradesh, and Karnataka.
+            KC Garments sells Kumaran Shirts and Satvik Shirts. Good quality clothes for
+            daily wear and festivals. We deliver across Tamil Nadu, Kerala, Andhra Pradesh,
+            and Karnataka.
           </p>
         </div>
 
         {/* Shop Links */}
         <div>
           <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white">
-            Collections
+            Shop
           </h4>
           <ul className="space-y-2.5 text-sm">
             <li>
               <Link href="/mens" className="transition hover:text-[#f0c14b]">
                 Men&apos;s Shirts
-              </Link>
-            </li>
-            <li>
-              <Link href="/womens" className="transition hover:text-[#f0c14b]">
-                Women&apos;s Wear
               </Link>
             </li>
             <li>
@@ -96,7 +88,7 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/thundu" className="transition hover:text-[#f0c14b]">
-                Handloom Towels
+                Cotton Towels
               </Link>
             </li>
             <li>
@@ -115,7 +107,7 @@ export default function Footer() {
         {/* Customer Care */}
         <div>
           <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white">
-            Customer Care
+            Help
           </h4>
           <ul className="space-y-2.5 text-sm">
             <li>
@@ -149,7 +141,7 @@ export default function Footer() {
         {/* Location */}
         <div>
           <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white">
-            Visit Our Location
+            Contact Us
           </h4>
           <div className="space-y-3 text-xs text-stone-400">
             <p className="flex items-center gap-2">
@@ -177,7 +169,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-stone-500 sm:flex-row sm:px-6 lg:px-10">
           <p>© {new Date().getFullYear()} KC Garments — Kumaran Shirts. All rights reserved.</p>
-          <p>Crafted with pride in Tamil Nadu, India.</p>
+          <p>Made in Tamil Nadu, India.</p>
         </div>
       </div>
     </footer>

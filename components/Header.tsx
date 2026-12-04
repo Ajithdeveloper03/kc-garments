@@ -13,13 +13,14 @@ import {
   X,
   ChevronDown,
   Sparkles,
+  User,
+  LogOut,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: "Men's", href: '/mens' },
-  { label: "Women's", href: '/womens' },
   { label: 'Dhoti', href: '/dhoti' },
   { label: 'Towels', href: '/thundu' },
   { label: 'Combo Offers', href: '/combo', highlight: true },
@@ -29,7 +30,6 @@ const NAV_LINKS = [
 const SEARCH_CATEGORIES = [
   { value: 'all', label: 'All' },
   { value: 'mens', label: "Men's" },
-  { value: 'womens', label: "Women's" },
   { value: 'dhoti', label: 'Dhoti' },
   { value: 'thundu', label: 'Towels' },
   { value: 'combo', label: 'Combo Offers' },
@@ -39,7 +39,7 @@ const SEARCH_CATEGORIES = [
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { cartCount, wishlist } = useStore();
+  const { cartCount, wishlist, user, openAuthModal, logout } = useStore();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchCategory, setSearchCategory] = useState('all');
@@ -63,14 +63,11 @@ export default function Header() {
             href="/"
             className="group flex shrink-0 items-center rounded-sm border border-transparent px-1.5 py-1 transition hover:border-white/30"
           >
-            <div className="leading-none">
-              <span className="block font-display text-base font-bold tracking-wide sm:text-lg">
-                <span className="text-white">KC </span><span className="text-[#f0c14b]">Garments</span>
-              </span>
-              <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.22em] text-[#fb923c]">
-                Kumaran Shirts
-              </span>
-            </div>
+            <img
+              src="/kc-garments/hero/logo.png"
+              alt="KC Garments"
+              className="h-10 w-auto object-contain sm:h-12"
+            />
           </Link>
 
           {/* Shop Location */}
@@ -107,7 +104,7 @@ export default function Header() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Kumaran Shirts, Veshti, Kurtas, Combos..."
+              placeholder="Search Shirts, Dhoti, Towels, Combos..."
               className="h-10 min-w-0 flex-1 bg-white px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
             />
 
@@ -242,9 +239,42 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right Promo Tag */}
-          <div className="hidden shrink-0 items-center text-[11px] font-medium text-stone-300 lg:flex">
-            Free Shipping on Orders Above ₹1,499
+          {/* Account / Login immediately to the left of Free Shipping text */}
+          <div className="flex shrink-0 items-center gap-3">
+            {user ? (
+              <div className="flex items-center gap-1.5">
+                <Link
+                  href="/account"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#f0c14b]/40 bg-white/10 px-2.5 py-1 text-xs font-semibold text-[#f0c14b] transition hover:border-[#f0c14b]"
+                  title={user.email}
+                >
+                  <User className="h-3.5 w-3.5" />
+                  <span className="max-w-[100px] truncate">{user.name}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={logout}
+                  aria-label="Logout"
+                  title="Logout"
+                  className="rounded-sm p-1 text-stone-300 transition hover:bg-white/10 hover:text-white"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openAuthModal()}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[#f0c14b]/50 bg-white/5 px-2.5 py-1 text-xs font-semibold text-[#f0c14b] transition hover:bg-[#f0c14b] hover:text-[#131921]"
+              >
+                <User className="h-3.5 w-3.5" />
+                <span>Login / Account</span>
+              </button>
+            )}
+
+            <div className="hidden shrink-0 items-center text-[11px] font-medium text-stone-300 lg:flex">
+              Free Shipping on Orders Above ₹1,499
+            </div>
           </div>
         </div>
       </div>
@@ -258,14 +288,11 @@ export default function Header() {
           />
           <aside className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-[#faf9f6] text-[#1a1a18] shadow-2xl">
             <div className="flex items-center justify-between bg-[#131921] px-5 py-4 text-white">
-              <div>
-                <p className="font-display text-base font-bold">
-                  <span className="text-white">KC </span><span className="text-[#f0c14b]">Garments</span>
-                </p>
-                <p className="text-[10px] uppercase tracking-widest text-[#fb923c]">
-                  Kumaran Shirts
-                </p>
-              </div>
+              <img
+                src="/kc-garments/hero/logo.png"
+                alt="KC Garments"
+                className="h-10 w-auto object-contain"
+              />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -299,6 +326,38 @@ export default function Header() {
                 Your Shopping
               </p>
               <div className="flex flex-col gap-1">
+                {user ? (
+                  <>
+                    <Link
+                      href="/account"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-md px-3 py-2.5 text-sm font-semibold text-[#1a1a18] transition hover:bg-stone-200/70"
+                    >
+                      Account ({user.name})
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        logout();
+                        setMobileMenuOpen(false);
+                      }}
+                      className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-red-700 transition hover:bg-red-50"
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal();
+                    }}
+                    className="rounded-md bg-[#131921] px-3 py-2.5 text-left text-sm font-semibold text-[#f0c14b] transition hover:bg-[#232f3e]"
+                  >
+                    Login / Create Account
+                  </button>
+                )}
                 <Link
                   href="/orders"
                   onClick={() => setMobileMenuOpen(false)}

@@ -6,15 +6,21 @@ import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 
 export const metadata: Metadata = {
-  title: 'KC Garments | Kumaran Shirts & Satvik Shirts — South Indian Apparel',
+  title: 'KC Garments | Kumaran Shirts & Satvik Shirts',
   description:
-    'Shop Kumaran Shirts and Satvik Shirts by KC Garments. Serving Tamil Nadu, Kerala, Andhra Pradesh, and Karnataka.',
+    'Buy Kumaran Shirts, Satvik Shirts, Dhotis, and Towels from KC Garments. Delivery across Tamil Nadu, Kerala, Andhra Pradesh, and Karnataka.',
+  icons: {
+    icon: '/kc-garments/hero/logo.png',
+    shortcut: '/kc-garments/hero/logo.png',
+    apple: '/kc-garments/hero/logo.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href="/kc-garments/hero/logo.png" type="image/png" />
       </head>
       <body
         style={

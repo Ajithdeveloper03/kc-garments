@@ -47,8 +47,7 @@ export default function CartPage() {
             Your cart is empty
           </h2>
           <p className="mt-2 max-w-md text-sm text-[#6b6860]">
-            Explore our latest Giza cotton shirts, handloom veshtis, and festive combo
-            offers to fill your bag.
+            Look at our cotton shirts, dhotis, and combo packs to add items to your cart.
           </p>
           <Link
             href="/mens"

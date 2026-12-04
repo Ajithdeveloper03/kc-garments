@@ -7,22 +7,17 @@ import { categories, products } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 
 const fashionVideoList = [
-  { id: 'nVrUEq9IiD8', title: 'Sudathi Saree Customer Review' },
-  { id: '6FWxctKevJQ', title: 'Ready to Wear Saree Review' },
-  { id: 'Hzbt8Wgat10', title: 'Designer Kurta Customer Review' },
-  { id: '8mAzjj13zK4', title: 'Clothing Customer Review' },
+  { id: 'nVrUEq9IiD8', title: 'Customer Review 1' },
+  { id: '6FWxctKevJQ', title: 'Customer Review 2' },
+  { id: 'Hzbt8Wgat10', title: 'Customer Review 3' },
+  { id: '8mAzjj13zK4', title: 'Customer Review 4' },
 ];
 
 const categoryCardImages: Record<(typeof categories)[number]['slug'], string[]> = {
   mens: [
-    '/kc-garments/KC-Garments-images/shirt1.jpg',
-    '/kc-garments/KC-Garments-images/shirt2.jpg',
-    '/kc-garments/KC-Garments-images/shirt3.jpg',
-  ],
-  womens: [
-    '/kc-garments/KC-Garments-images/women1.jpg',
-    '/kc-garments/KC-Garments-images/women2.jpg',
-    '/kc-garments/KC-Garments-images/saree5.jpg',
+    '/kc-garments/KC-Garments-images/shirt1.png',
+    '/kc-garments/KC-Garments-images/shirt2.png',
+    '/kc-garments/KC-Garments-images/shirt3.png',
   ],
   dhoti: [
     '/kc-garments/KC-Garments-images/vesti1.webp',
@@ -35,9 +30,9 @@ const categoryCardImages: Record<(typeof categories)[number]['slug'], string[]> 
     '/kc-garments/KC-Garments-images/thundu4.jpeg',
   ],
   combo: [
-    '/kc-garments/KC-Garments-images/combo.jpg',
-    '/kc-garments/KC-Garments-images/shirt5.jpg',
-    '/kc-garments/KC-Garments-images/shirt6.jpg',
+    '/kc-garments/KC-Garments-images/combo1.png',
+    '/kc-garments/KC-Garments-images/combo2.jpeg',
+    '/kc-garments/KC-Garments-images/shirt5.png',
   ],
   accessories: [
     '/kc-garments/KC-Garments-images/accessories1.jpg',
@@ -59,7 +54,7 @@ export default function HomeSections() {
         <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
-              Curated Wardrobe
+              Our Shop
             </span>
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1a1a18] sm:text-4xl">
               Shop by Category
@@ -69,12 +64,12 @@ export default function HomeSections() {
             href="/search"
             className="inline-flex items-center gap-2 border-b border-[#1a1a18] pb-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1a1a18] transition hover:text-[#a96f52]"
           >
-            View All Collections
+            See All Items
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((cat) => {
             const images = categoryCardImages[cat.slug];
             return (
@@ -106,7 +101,7 @@ export default function HomeSections() {
                   {cat.name}
                 </h3>
                 <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-stone-200 transition group-hover:translate-x-1">
-                  Explore <ArrowRight className="h-3 w-3" />
+                  Shop Now <ArrowRight className="h-3 w-3" />
                 </span>
               </div>
             </Link>
@@ -121,17 +116,17 @@ export default function HomeSections() {
           <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a96f52]">
-                Customer Favourites
+                Most Popular
               </span>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1a1a18] sm:text-4xl">
-                Trending &amp; Bestselling
+                Top Selling
               </h2>
             </div>
             <Link
               href="/mens"
               className="inline-flex items-center gap-2 border-b border-[#1a1a18] pb-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1a1a18] transition hover:text-[#a96f52]"
             >
-              Shop Bestsellers
+              See Top Items
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -151,25 +146,24 @@ export default function HomeSections() {
             <div className="p-8 sm:p-12 lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f0c14b]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#f0c14b]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Exclusive KC Garments Combos
+                KC Garments Combo Deals
               </span>
               <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-                Special Offers &amp; Festive Combo Sets
+                Special Offers &amp; Combo Packs
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-stone-300">
-                Save up to 31% on our handpicked Executive Shirt Duos and Grand Festive
-                Shirt, Veshti &amp; Thundu Gift Boxes. Tailored for weddings, festivals, and
-                smart everyday dressing.
+                Save up to 31% on our Shirt Packs and Festival Shirt, Dhoti &amp; Towel
+                Gift Sets. Great for weddings, festivals, and daily wear.
               </p>
 
               <div className="mt-8 grid grid-cols-2 gap-4 border-y border-white/10 py-5 sm:max-w-md">
                 <div>
                   <p className="font-display text-2xl font-bold text-[#f0c14b]">Up to 31%</p>
-                  <p className="text-xs text-stone-400">Instant Combo Savings</p>
+                  <p className="text-xs text-stone-400">Save on Combos</p>
                 </div>
                 <div>
                   <p className="font-display text-2xl font-bold text-[#f0c14b]">Gift Ready</p>
-                  <p className="text-xs text-stone-400">Premium KC Garments Box</p>
+                  <p className="text-xs text-stone-400">Nice Gift Box</p>
                 </div>
               </div>
 
@@ -178,7 +172,7 @@ export default function HomeSections() {
                   href="/combo"
                   className="inline-flex items-center gap-2 rounded-md bg-[#f0c14b] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#131921] transition hover:bg-[#e5b33a]"
                 >
-                  Shop All Combos
+                  See All Combos
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -203,7 +197,7 @@ export default function HomeSections() {
         <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
           <div className="mb-6 text-center">
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1a1a18] sm:text-4xl">
-              Testimonials
+              Customer Videos
             </h2>
           </div>
 

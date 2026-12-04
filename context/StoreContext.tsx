@@ -1,7 +1,23 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Product } from '@/lib/products';
+import AuthModal from '@/components/AuthModal';
+
+export interface UserAccount {
+  name: string;
+  email: string;
+  phone: string;
+  altPhone?: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+}
+
+interface StoredAccount extends UserAccount {
+  password: string;
+}
 
 export interface CartItem {
   key: string; // productId::size::color
@@ -24,6 +40,7 @@ export interface OrderRecord {
     fullName: string;
     email: string;
     phone: string;
+    altPhone?: string;
     address: string;
     city: string;
     state: string;
@@ -37,7 +54,12 @@ interface StoreContextValue {
   buyNowItem: CartItem | null;
   wishlist: string[];
   orders: OrderRecord[];
+  user: UserAccount | null;
   hydrated: boolean;
+  openAuthModal: (options?: { reason?: string; onSuccess?: () => void; defaultMode?: 'login' | 'register' }) => void;
+  requireAuth: (reason: string, action: () => void) => boolean;
+  updateUserProfile: (updates: Partial<UserAccount>) => void;
+  logout: () => void;
   addToCart: (product: Product, size?: string, color?: string, quantity?: number, silent?: boolean) => void;
   startBuyNow: (product: Product, size?: string, color?: string, quantity?: number) => void;
   updateBuyNowQuantity: (quantity: number) => void;
@@ -60,18 +82,25 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
-const CART_KEY = 'kc_garments_cart_v1';
-const BUYNOW_KEY = 'kc_garments_buynow_v1';
-const WISHLIST_KEY = 'kc_garments_wishlist_v1';
-const ORDERS_KEY = 'kc_garments_orders_v1';
+const CART_KEY = 'kc_garments_cart_v2';
+const BUYNOW_KEY = 'kc_garments_buynow_v2';
+const WISHLIST_KEY = 'kc_garments_wishlist_v2';
+const ORDERS_KEY = 'kc_garments_orders_v2';
+const USER_KEY = 'kc_garments_user_v2';
+const ACCOUNTS_KEY = 'kc_garments_accounts_v2';
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [buyNowItem, setBuyNowItem] = useState<CartItem | null>(null);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [user, setUser] = useState<UserAccount | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authReason, setAuthReason] = useState<string | undefined>(undefined);
+  const [authDefaultMode, setAuthDefaultMode] = useState<'login' | 'register'>('login');
+  const pendingActionRef = useRef<(() => void) | null>(null);
 
   const showNotice = (message: string) => {
     setNotice(message);
@@ -85,6 +114,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      // Clear legacy v1 demo/old data so only new logins & orders are kept
+      [
+        'kc_garments_cart_v1',
+        'kc_garments_buynow_v1',
+        'kc_garments_wishlist_v1',
+        'kc_garments_orders_v1',
+        'kc_garments_user_v1',
+        'kc_garments_accounts_v1',
+      ].forEach((k) => localStorage.removeItem(k));
+
       const savedCart = localStorage.getItem(CART_KEY);
       if (savedCart) setCart(JSON.parse(savedCart));
 
@@ -96,6 +135,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       const savedOrders = localStorage.getItem(ORDERS_KEY);
       if (savedOrders) setOrders(JSON.parse(savedOrders));
+
+      const savedUser = localStorage.getItem(USER_KEY);
+      if (savedUser) setUser(JSON.parse(savedUser));
     } catch {
       // ignore storage errors
     } finally {
@@ -227,18 +269,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleWishlist = (productId: string, productName?: string) => {
-    setWishlist((prev) => {
-      const exists = prev.includes(productId);
-      if (exists) {
-        showNotice(productName ? `Removed ${productName} from wishlist` : 'Removed from wishlist');
-        return prev.filter((id) => id !== productId);
-      }
-      showNotice(productName ? `Saved ${productName} to wishlist` : 'Saved to wishlist');
-      return [...prev, productId];
-    });
+    const runToggle = () => {
+      setWishlist((prev) => {
+        const exists = prev.includes(productId);
+        if (exists) {
+          showNotice(productName ? `Removed ${productName} from wishlist` : 'Removed from wishlist');
+          return prev.filter((id) => id !== productId);
+        }
+        showNotice(productName ? `Saved ${productName} to wishlist` : 'Saved to wishlist');
+        return [...prev, productId];
+      });
+    };
+
+    if (!user) {
+      openAuthModal({
+        reason: 'Please login or create an account to save items to your wishlist.',
+        onSuccess: runToggle,
+      });
+      return;
+    }
+
+    runToggle();
   };
 
-  const isInWishlist = (productId: string) => wishlist.includes(productId);
+  const isInWishlist = (productId: string) => Boolean(user) && wishlist.includes(productId);
 
   const startBuyNow = (
     product: Product,
@@ -296,6 +350,141 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return newOrder;
   };
 
+  const openAuthModal = (options?: {
+    reason?: string;
+    onSuccess?: () => void;
+    defaultMode?: 'login' | 'register';
+  }) => {
+    setAuthReason(options?.reason);
+    setAuthDefaultMode(options?.defaultMode || 'login');
+    pendingActionRef.current = options?.onSuccess || null;
+    setAuthModalOpen(true);
+  };
+
+  const closeAuthModal = () => {
+    setAuthModalOpen(false);
+    setAuthReason(undefined);
+    pendingActionRef.current = null;
+  };
+
+  const completeAuth = (account: UserAccount, message: string) => {
+    setUser(account);
+    try {
+      localStorage.setItem(USER_KEY, JSON.stringify(account));
+    } catch {
+      // ignore
+    }
+    const nextAction = pendingActionRef.current;
+    setAuthModalOpen(false);
+    setAuthReason(undefined);
+    pendingActionRef.current = null;
+    showNotice(message);
+    if (nextAction) {
+      nextAction();
+    }
+  };
+
+  const handleLogin = (email: string, password: string) => {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_KEY);
+      const accounts: StoredAccount[] = raw ? JSON.parse(raw) : [];
+      const found = accounts.find((a) => a.email === email);
+      if (!found) {
+        return { ok: false, error: 'No account found with this email. Please create an account.' };
+      }
+      if (found.password !== password) {
+        return { ok: false, error: 'Wrong password. Please try again.' };
+      }
+      completeAuth(
+        {
+          name: found.name,
+          email: found.email,
+          phone: found.phone || '',
+          altPhone: found.altPhone || '',
+          address: found.address || '',
+          city: found.city || 'Tiruchirappalli',
+          state: found.state || 'Tamil Nadu',
+          pincode: found.pincode || '',
+        },
+        `Welcome back, ${found.name}!`
+      );
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Unable to sign in right now.' };
+    }
+  };
+
+  const handleRegister = (
+    data: {
+      name: string;
+      email: string;
+      password: string;
+      phone: string;
+      altPhone?: string;
+      address: string;
+      city: string;
+      state: string;
+      pincode: string;
+    }
+  ) => {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_KEY);
+      const accounts: StoredAccount[] = raw ? JSON.parse(raw) : [];
+      if (accounts.some((a) => a.email === data.email)) {
+        return { ok: false, error: 'An account with this email already exists. Please login.' };
+      }
+      const nextAccounts = [...accounts, data];
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(nextAccounts));
+      const { password: _pw, ...profile } = data;
+      completeAuth(profile, `Account created! Welcome, ${data.name}.`);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Unable to create account right now.' };
+    }
+  };
+
+  const updateUserProfile = (updates: Partial<UserAccount>) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const oldEmail = prev.email;
+      const updated: UserAccount = { ...prev, ...updates };
+      try {
+        localStorage.setItem(USER_KEY, JSON.stringify(updated));
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        if (raw) {
+          const accounts: StoredAccount[] = JSON.parse(raw);
+          const next = accounts.map((a) =>
+            a.email === oldEmail ? { ...a, ...updates } : a
+          );
+          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(next));
+        }
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+    showNotice('Delivery details updated');
+  };
+
+  const requireAuth = (reason: string, action: () => void) => {
+    if (user) {
+      action();
+      return true;
+    }
+    openAuthModal({ reason, onSuccess: action });
+    return false;
+  };
+
+  const logout = () => {
+    setUser(null);
+    try {
+      localStorage.removeItem(USER_KEY);
+    } catch {
+      // ignore
+    }
+    showNotice('You have been logged out');
+  };
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const cartSubtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const cartOriginalTotal = cart.reduce(
@@ -306,14 +495,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const shippingCost = cartSubtotal === 0 || cartSubtotal >= 1499 ? 0 : 99;
   const cartTotal = cartSubtotal + shippingCost;
 
+  const visibleOrders = user
+    ? orders.filter((o) => o.customer.email.toLowerCase() === user.email.toLowerCase())
+    : [];
+
+  const visibleWishlist = user ? wishlist : [];
+
   return (
     <StoreContext.Provider
       value={{
         cart,
         buyNowItem,
-        wishlist,
-        orders,
+        wishlist: visibleWishlist,
+        orders: visibleOrders,
+        user,
         hydrated,
+        openAuthModal,
+        requireAuth,
+        updateUserProfile,
+        logout,
         addToCart,
         startBuyNow,
         updateBuyNowQuantity,
@@ -335,6 +535,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      <AuthModal
+        isOpen={authModalOpen}
+        reason={authReason}
+        initialMode={authDefaultMode}
+        onClose={closeAuthModal}
+        onLogin={handleLogin}
+        onRegister={handleRegister}
+      />
       {notice && (
         <div className="fixed bottom-5 right-5 z-50 rounded-lg bg-[#131921] px-4 py-3 text-xs font-semibold text-[#f0c14b] shadow-xl">
           {notice}
